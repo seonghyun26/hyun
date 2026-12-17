@@ -140,7 +140,16 @@ $(document).ready(function() {
     var railThumb = railBar && railBar.querySelector('.side-projects-scrollbar-thumb');
 
     function updateProjectRailUI() {
-      var fade = parseFloat(getComputedStyle(projectRail).getPropertyValue('--rail-fade')) || 56;
+      var railStyle = getComputedStyle(projectRail);
+      var cardCount = projectRail.querySelectorAll('.side-project-card').length;
+      var gap = parseFloat(railStyle.columnGap || railStyle.gap) || 20;
+      var padX = (parseFloat(railStyle.paddingLeft) || 0) + (parseFloat(railStyle.paddingRight) || 0);
+      var innerW = Math.max(0, projectRail.clientWidth - padX);
+      var minFitW = cardCount * 195 + Math.max(0, cardCount - 1) * gap;
+      var needsScroll = cardCount > 0 && innerW < minFitW;
+      projectRail.classList.toggle('is-overflowing', needsScroll);
+
+      var fade = parseFloat(railStyle.getPropertyValue('--rail-fade')) || 56;
       var clientW = projectRail.clientWidth;
       var scrollW = projectRail.scrollWidth;
       var maxScroll = Math.max(0, scrollW - clientW);
@@ -621,6 +630,7 @@ $(document).ready(function() {
 
       $profileBtns.removeClass('active').attr('aria-pressed', 'false');
       $btn.addClass('active').attr('aria-pressed', 'true');
+      $(document).trigger('profile:change', [$btn.data('icon')]);
       masks.forEach(function(mask) {
         if (reduceMotion || !mask.icon.animate || (!mask.selected && !mask.visible)) return;
         mask.icon.animate([
@@ -821,6 +831,621 @@ $(document).ready(function() {
   }
 
   init();
+
+  // Dark mode toggle (persists preference in localStorage, smooth transition).
+  (function initThemeToggle() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var transitionTimer = 0;
+    var iconAnimations = [];
+    function syncState() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    btn.addEventListener('click', function() {
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        clearTimeout(transitionTimer);
+        document.documentElement.classList.add('theme-transitioning');
+        transitionTimer = setTimeout(function() {
+          document.documentElement.classList.remove('theme-transitioning');
+        }, 440);
+      }
+      var nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      var incoming = btn.querySelector(nextDark ? '.theme-toggle-sun' : '.theme-toggle-moon');
+      var outgoing = btn.querySelector(nextDark ? '.theme-toggle-moon' : '.theme-toggle-sun');
+      // Capture the current pose so repeated clicks interrupt smoothly.
+      var outgoingStyle = getComputedStyle(outgoing);
+      var outgoingPose = { transform: outgoingStyle.transform, opacity: outgoingStyle.opacity };
+      iconAnimations.forEach(function(animation) { animation.cancel(); });
+      iconAnimations = [];
+      if (!reduceMotion && incoming.animate) {
+        iconAnimations.push(outgoing.animate([
+          outgoingPose,
+          { transform: 'rotate(65deg)', opacity: 0 }
+        ], { duration: 220, easing: 'cubic-bezier(0.4, 0, 1, 1)' }));
+        iconAnimations.push(incoming.animate([
+          { transform: 'rotate(-65deg)', opacity: 0 },
+          { transform: 'rotate(0deg)', opacity: 1 }
+        ], { duration: 320, delay: 220, fill: 'backwards', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }));
+      }
+      if (nextDark) document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      syncState();
+      $(document).trigger('theme:change', [nextDark]);
+    });
+    syncState();
+  })();
+
+  // Winter easter egg: when the profile switches to the ski photo, a subtle
+  // snowflake crystal appears at the top-right. Clicking it toggles fine
+  // falling snow, bottom accumulation, light corner frost, and a broom to sweep the drift away.
+  (function initWinterEasterEgg() {
+    function getSnowPalette() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return dark
+        ? { snow: '226, 236, 255', frost: '204, 222, 255' }
+        : { snow: '128, 146, 246', frost: '128, 146, 246' };
+    }
+    var palette = getSnowPalette();
+    var winterOn = false;
+    var melting = false;
+    var enterProgress = 0;
+    var driftOpacity = 1;
+    var isSkiActive = $('.profile-switch-btn.active').data('icon') === 'ski';
+    var triggerBtn = null;
+    var overlay = null;
+    var snowCanvas = null;
+    var snowCtx = null;
+    var frostCanvas = null;
+    var frostCtx = null;
+    var flakes = [];
+    var snowBins = [];
+    var snowCaps = [];
+    var BIN_STEP = 6;
+    var MAX_DRIFT = 16;
+    var snowAge = 0;
+    var lastFrameTime = 0;
+    var sweepProgress = -1;
+    var broom = null;
+    var sweepBtn = document.createElement('button');
+    sweepBtn.type = 'button';
+    sweepBtn.className = 'winter-trigger winter-sweep-trigger';
+    sweepBtn.title = 'Sweep away the snow';
+    sweepBtn.setAttribute('aria-label', 'Sweep away the snow');
+    sweepBtn.hidden = true;
+    sweepBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="winter-broom-icon" d="M19 2a1.3 1.3 0 0 1 2 1.6l-6.5 8.2-2-1.6ZM10.5 10.5l5 4 .5 5.5-3.4.7-.2-3.5-1.4 3.8-3.1-.2 1.3-4-2.8 3.6L3 18.5q2.8-6.2 7.5-8Z"/></svg>';
+    document.body.appendChild(sweepBtn);
+    sweepBtn.addEventListener('click', function() {
+      if (!winterOn || sweepProgress >= 0) return;
+      sweepBtn.hidden = true;
+      triggerBtn.focus({ preventScroll: true });
+      if (prefersReducedMotion()) {
+        resetSnowDrift();
+        drawFrame(false);
+        return;
+      }
+      sweepProgress = 0;
+      broom.hidden = false;
+    });
+    var rafId = 0;
+    var width = 0;
+    var height = 0;
+
+    function prefersReducedMotion() {
+      return window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    var snowflakeShapes = [
+      'M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M17 5l-1 4 4 1M7 19l1-4-4-1',
+      'M12 2v20M2 12h20M5 5l14 14M19 5 5 19M9 3l3 3 3-3M9 21l3-3 3 3M3 9l3 3-3 3M21 9l-3 3 3 3',
+      'M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M12 7l4.33 2.5v5L12 17l-4.33-2.5v-5ZM10 3l2 2 2-2M10 21l2-2 2 2M4 8l3 .5-.5-3M20 16l-3-.5.5 3M17.5 5.5l-.5 3 3-.5M6.5 18.5l.5-3-3 .5',
+      'M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M8.5 5l3.5 4 3.5-4M8.5 19l3.5-4 3.5 4M4.2 11l5.2-.8-1.7-5M19.8 13l-5.2.8 1.7 5M16.3 5.2l-1.7 5 5.2.8M7.7 18.8l1.7-5-5.2-.8'
+    ];
+    function updateTriggerVisibility() {
+      if (!triggerBtn) return;
+      var visible = isSkiActive || winterOn;
+      if (visible && !triggerBtn.classList.contains('is-visible')) {
+        triggerBtn.querySelector('path').setAttribute('d', snowflakeShapes[Math.floor(Math.random() * snowflakeShapes.length)]);
+      }
+      if (!visible && triggerBtn.classList.contains('is-visible') &&
+          !prefersReducedMotion() && triggerBtn.animate) {
+        triggerBtn.animate([
+          { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+          { opacity: 0.9, transform: 'translateY(3px) skewX(12deg) scale(1.08, 0.88)', filter: 'blur(0.3px)', offset: 0.25 },
+          { opacity: 0.7, transform: 'translateY(7px) skewX(-14deg) scale(0.92, 0.72)', filter: 'blur(0.7px)', offset: 0.48 },
+          { opacity: 0.4, transform: 'translateY(12px) skewX(9deg) scale(1.25, 0.38)', filter: 'blur(1.2px)', offset: 0.72 },
+          { opacity: 0, transform: 'translateY(17px) skewX(-4deg) scale(1.45, 0.04)', filter: 'blur(2px)' }
+        ], { duration: 850, easing: 'ease-in-out' });
+      }
+      triggerBtn.classList.toggle('is-visible', visible);
+      triggerBtn.tabIndex = visible ? 0 : -1;
+      triggerBtn.setAttribute('aria-pressed', String(winterOn));
+    }
+
+    // Mount the snowflake trigger at the top-right corner of the page.
+    triggerBtn = document.createElement('button');
+    triggerBtn.type = 'button';
+    triggerBtn.className = 'winter-trigger';
+    triggerBtn.title = 'Let it snow';
+    triggerBtn.setAttribute('aria-label', 'Toggle snow easter egg');
+    triggerBtn.setAttribute('aria-pressed', 'false');
+    triggerBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + snowflakeShapes[0] + '"/></svg>';
+    document.body.appendChild(triggerBtn);
+    triggerBtn.addEventListener('click', function() {
+      setWinterMode(!winterOn);
+    });
+    updateTriggerVisibility();
+
+    // Deterministic PRNG so windowpane frost crystals stay consistent across resizes.
+    function mulberry32(seed) {
+      return function() {
+        var t = (seed += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Draw a sparse, whisper-thin ice needle with just a few fine straight spurs
+    // (like delicate frost creeping in from the corners of cold glass).
+    function drawFrostCrack(ctx, x, y, angle, len, alpha, rng) {
+      if (len < 6) return;
+      var ex = x + Math.cos(angle) * len;
+      var ey = y + Math.sin(angle) * len;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(ex, ey);
+      ctx.lineWidth = 0.75;
+      ctx.strokeStyle = 'rgba(' + palette.frost + ', ' + alpha.toFixed(3) + ')';
+      ctx.stroke();
+
+      var spurs = Math.max(2, Math.min(5, Math.floor(len / 9)));
+      for (var i = 1; i <= spurs; i++) {
+        var t = (i / (spurs + 0.8)) + (rng() - 0.5) * 0.08;
+        var bx = x + (ex - x) * t;
+        var by = y + (ey - y) * t;
+        var sLen = (5 + rng() * 9) * (1 - t * 0.45);
+        var spread = 0.58 + rng() * 0.25;
+        ctx.lineWidth = 0.55;
+        ctx.strokeStyle = 'rgba(' + palette.frost + ', ' + (alpha * 0.72).toFixed(3) + ')';
+        ctx.beginPath();
+        if (rng() > 0.25) {
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(angle + spread) * sLen, by + Math.sin(angle + spread) * sLen);
+        }
+        if (rng() > 0.25) {
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(angle - spread) * sLen, by + Math.sin(angle - spread) * sLen);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function paintCornerCrystals() {
+      if (!frostCtx) return;
+      frostCtx.clearRect(0, 0, width, height);
+      // Spread frost much further horizontally along the top/bottom edges than vertically.
+      var reachX = Math.max(190, Math.min(340, width * 0.28));
+      var reachY = Math.max(95, Math.min(145, height * 0.16));
+      var corners = [
+        { x: 0, y: 0, sx: 1, sy: 1, seed: 17 },
+        { x: width, y: 0, sx: -1, sy: 1, seed: 31 },
+        { x: 0, y: height, sx: 1, sy: -1, seed: 53 },
+        { x: width, y: height, sx: -1, sy: -1, seed: 79 }
+      ];
+
+      for (var c = 0; c < corners.length; c++) {
+        var corner = corners[c];
+        var rng = mulberry32(corner.seed);
+        frostCtx.save();
+        frostCtx.translate(corner.x, corner.y);
+        frostCtx.scale(corner.sx, corner.sy);
+        frostCtx.lineCap = 'round';
+
+        // Elliptical soft icy haze that stretches further along the horizontal edge.
+        frostCtx.save();
+        frostCtx.scale(reachX / reachY, 1);
+        var mist = frostCtx.createRadialGradient(0, 0, 0, 0, 0, reachY * 0.95);
+        mist.addColorStop(0, 'rgba(' + palette.frost + ', 0.11)');
+        mist.addColorStop(0.45, 'rgba(' + palette.frost + ', 0.045)');
+        mist.addColorStop(1, 'rgba(' + palette.frost + ', 0)');
+        frostCtx.fillStyle = mist;
+        frostCtx.fillRect(0, 0, reachY, reachY);
+        frostCtx.restore();
+
+        // Crossing frost cracks in the corner + sparse needles trailing sideways along the edge.
+        var cracks = [
+          { x: 0, y: 0, a: 0.34, l: reachY * 0.44, al: 0.26 },
+          { x: 0, y: 0, a: 0.72, l: reachY * 0.52, al: 0.28 },
+          { x: 0, y: 0, a: 1.12, l: reachY * 0.46, al: 0.26 },
+          { x: reachX * 0.08, y: 0, a: 1.05, l: reachY * 0.42, al: 0.23 },
+          { x: reachX * 0.19, y: 0, a: 1.24, l: reachY * 0.36, al: 0.2 },
+          { x: reachX * 0.32, y: 0, a: 1.38, l: reachY * 0.31, al: 0.17 },
+          { x: reachX * 0.46, y: 0, a: 1.48, l: reachY * 0.27, al: 0.14 },
+          { x: reachX * 0.61, y: 0, a: 1.42, l: reachY * 0.23, al: 0.12 },
+          { x: reachX * 0.76, y: 0, a: 1.56, l: reachY * 0.18, al: 0.09 },
+          { x: reachX * 0.9,  y: 0, a: 1.62, l: reachY * 0.13, al: 0.07 },
+          { x: 0, y: reachY * 0.18, a: 0.52, l: reachY * 0.34, al: 0.21 },
+          { x: 0, y: reachY * 0.42, a: 0.26, l: reachY * 0.25, al: 0.15 },
+          { x: 0, y: reachY * 0.7,  a: 0.14, l: reachY * 0.17, al: 0.1 }
+        ];
+        for (var k = 0; k < cracks.length; k++) {
+          var cr = cracks[k];
+          drawFrostCrack(
+            frostCtx,
+            cr.x,
+            cr.y,
+            cr.a + (rng() - 0.5) * 0.16,
+            cr.l * (0.85 + rng() * 0.28),
+            cr.al,
+            rng
+          );
+        }
+
+        // Airy frost-dust speckles stretching horizontally along the edge and fading smoothly.
+        for (var d = 0; d < 120; d++) {
+          var u = Math.pow(rng(), 1.35);
+          var ang = rng() * (Math.PI / 2);
+          var px = Math.cos(ang) * u * reachX;
+          var py = Math.sin(ang) * u * reachY;
+          var dr = 0.5 + rng() * 1.1;
+          var alpha = Math.max(0, 1 - u) * (0.07 + rng() * 0.18);
+          frostCtx.fillStyle = 'rgba(' + palette.frost + ', ' + alpha.toFixed(3) + ')';
+          frostCtx.beginPath();
+          frostCtx.arc(px, py, dr, 0, Math.PI * 2);
+          frostCtx.fill();
+        }
+        frostCtx.restore();
+      }
+    }
+
+    function ensureOverlay() {
+      if (overlay) return;
+      overlay = document.createElement('div');
+      overlay.className = 'winter-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML =
+        '<canvas class="winter-frost-canvas"></canvas>' +
+        '<canvas class="winter-snow"></canvas>';
+      document.body.appendChild(overlay);
+      frostCanvas = overlay.querySelector('.winter-frost-canvas');
+      frostCtx = frostCanvas.getContext('2d');
+      snowCanvas = overlay.querySelector('.winter-snow');
+      snowCtx = snowCanvas.getContext('2d');
+      broom = document.createElement('div');
+      broom.className = 'winter-broom';
+      broom.hidden = true;
+      // Hand-drawn wooden handle, bound straw head, and individual bristles.
+      broom.innerHTML = '<svg viewBox="0 0 110 180" aria-hidden="true">' +
+        '<path d="M56 128 83 12Q85 5 90 7Q94 9 92 15L66 131Z" fill="#a46b43" stroke="#68462f" stroke-width="2"/>' +
+        '<path d="m87 15-25 108" fill="none" stroke="#d6aa79" stroke-width="2"/>' +
+        '<path d="M48 122Q59 117 72 127L91 165Q60 181 22 161Z" fill="#dfb964" stroke="#997334" stroke-width="2"/>' +
+        '<path d="m49 131-18 29m23-28-12 33m18-31-6 33m12-31 2 31m3-29 10 25" stroke="#ac843d" stroke-width="2" fill="none"/>' +
+        '<path d="m46 126 28 7-3 8-29-7Z" fill="#8d6560" stroke="#604943" stroke-width="2"/>' +
+        '</svg>';
+      overlay.appendChild(broom);
+      resizeCanvases(true);
+      window.addEventListener('resize', function() { resizeCanvases(false); }, { passive: true });
+    }
+
+    function buildSnowCaps(count) {
+      var caps = new Float32Array(count);
+      var rng = mulberry32(421);
+      var p1 = rng() * Math.PI * 2;
+      var p2 = rng() * Math.PI * 2;
+      var p3 = rng() * Math.PI * 2;
+      for (var i = 0; i < count; i++) {
+        // Layered organic hills so the drift stays naturally bumpy even at full height.
+        var wave =
+          Math.sin(i * 0.14 + p1) * 2.6 +
+          Math.sin(i * 0.31 + p2) * 1.8 +
+          Math.sin(i * 0.67 + p3) * 1.1 +
+          (rng() - 0.5) * 1.4;
+        caps[i] = Math.max(6, Math.min(MAX_DRIFT, 10.8 + wave));
+      }
+      for (var j = 1; j < count - 1; j++) {
+        caps[j] = caps[j] * 0.6 + (caps[j - 1] + caps[j + 1]) * 0.2;
+      }
+      return caps;
+    }
+
+    function resetSnowDrift() {
+      var count = Math.ceil(width / BIN_STEP) + 2;
+      snowBins = new Float32Array(count);
+      snowCaps = buildSnowCaps(count);
+      driftOpacity = 1;
+      snowAge = 0;
+      sweepBtn.hidden = true;
+    }
+
+    function makeFlake(staggerTop) {
+      // Sparse, calm snowfall: mostly tiny micro-dots with occasional slightly larger flakes.
+      var large = Math.random() < 0.22;
+      var r = large ? 1.7 + Math.random() * 0.85 : 0.7 + Math.random() * 0.65;
+      return {
+        x: Math.random() * width,
+        y: staggerTop ? -Math.random() * (height * 0.65) - 6 : -8 - Math.random() * 24,
+        r: r,
+        vy: 0.38 + Math.random() * 0.68,
+        vx: (Math.random() - 0.5) * 0.18,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.008 + Math.random() * 0.012,
+        amp: 0.14 + Math.random() * 0.28,
+        alpha: large ? 0.42 + Math.random() * 0.34 : 0.3 + Math.random() * 0.36
+      };
+    }
+
+    function seedFreshFlakes() {
+      var targetCount = Math.max(28, Math.min(58, Math.round(width / 24)));
+      flakes = [];
+      for (var i = 0; i < targetCount; i++) {
+        flakes.push(makeFlake(true));
+      }
+    }
+
+    function resizeCanvases(resetDrift) {
+      if (!snowCanvas || !snowCtx || !frostCanvas || !frostCtx) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var oldBins = snowBins;
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      snowCanvas.width = Math.round(width * dpr);
+      snowCanvas.height = Math.round(height * dpr);
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      frostCanvas.width = Math.round(width * dpr);
+      frostCanvas.height = Math.round(height * dpr);
+      frostCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      paintCornerCrystals();
+
+      var newCount = Math.ceil(width / BIN_STEP) + 2;
+      if (resetDrift || !oldBins || oldBins.length === 0) {
+        resetSnowDrift();
+      } else if (oldBins.length !== newCount) {
+        var resampled = new Float32Array(newCount);
+        for (var i = 0; i < newCount; i++) {
+          var src = Math.min(oldBins.length - 1, Math.round((i / (newCount - 1)) * (oldBins.length - 1)));
+          resampled[i] = oldBins[src];
+        }
+        snowBins = resampled;
+        snowCaps = buildSnowCaps(newCount);
+      }
+
+      if (!melting) {
+        var targetCount = Math.max(28, Math.min(58, Math.round(width / 24)));
+        while (flakes.length < targetCount) flakes.push(makeFlake(true));
+        if (flakes.length > targetCount) flakes.length = targetCount;
+      }
+    }
+
+    function depositSnow(x, r) {
+      var center = Math.round(x / BIN_STEP);
+      var spread = 6;
+      var amount = 0.4 + r * 0.3;
+      for (var d = -spread; d <= spread; d++) {
+        var idx = center + d;
+        if (idx < 0 || idx >= snowBins.length) continue;
+        var cap = snowCaps.length === snowBins.length ? snowCaps[idx] : MAX_DRIFT;
+        var w = Math.exp(-(d * d) / 11);
+        snowBins[idx] = Math.min(cap, snowBins[idx] + amount * w);
+      }
+      var lo = Math.max(1, center - spread - 1);
+      var hi = Math.min(snowBins.length - 2, center + spread + 1);
+      for (var i = lo; i <= hi; i++) {
+        snowBins[i] = snowBins[i] * 0.82 + (snowBins[i - 1] + snowBins[i + 1]) * 0.09;
+      }
+    }
+
+    function drawSnowDrift() {
+      if (!snowBins.length || driftOpacity <= 0.01) return;
+      var maxBin = 0;
+      for (var m = 0; m < snowBins.length; m++) {
+        if (snowBins[m] > maxBin) maxBin = snowBins[m];
+      }
+      if (maxBin < 0.25) return;
+
+      var ctx = snowCtx;
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      ctx.lineTo(0, height - snowBins[0]);
+      for (var i = 1; i < snowBins.length - 1; i++) {
+        var x0 = i * BIN_STEP;
+        var y0 = height - snowBins[i];
+        var x1 = (i + 1) * BIN_STEP;
+        var y1 = height - snowBins[i + 1];
+        ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
+      }
+      ctx.lineTo(width, height - snowBins[snowBins.length - 1]);
+      ctx.lineTo(width, height);
+      ctx.closePath();
+
+      // Grounded, pillowy gradient: lighter near the top ridge, fuller along the base.
+      var fillGrad = ctx.createLinearGradient(0, height - MAX_DRIFT, 0, height);
+      fillGrad.addColorStop(0, 'rgba(' + palette.snow + ', ' + (0.16 * driftOpacity).toFixed(3) + ')');
+      fillGrad.addColorStop(1, 'rgba(' + palette.snow + ', ' + (0.36 * driftOpacity).toFixed(3) + ')');
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, height - snowBins[0]);
+      for (var j = 1; j < snowBins.length - 1; j++) {
+        var cx = j * BIN_STEP;
+        var cy = height - snowBins[j];
+        var nx = (j + 1) * BIN_STEP;
+        var ny = height - snowBins[j + 1];
+        ctx.quadraticCurveTo(cx, cy, (cx + nx) * 0.5, (cy + ny) * 0.5);
+      }
+      ctx.lineTo(width, height - snowBins[snowBins.length - 1]);
+      ctx.strokeStyle = 'rgba(' + palette.snow + ', ' + (0.58 * driftOpacity).toFixed(3) + ')';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+
+    function drawFrame(advance) {
+      if (!snowCtx) return false;
+      snowCtx.clearRect(0, 0, width, height);
+
+      if (advance && !melting && enterProgress < 1) {
+        enterProgress = Math.min(1, enterProgress + 0.018);
+      }
+
+      var anyVisible = false;
+      for (var i = flakes.length - 1; i >= 0; i--) {
+        var f = flakes[i];
+        if (advance) {
+          f.phase += f.phaseSpeed;
+          if (melting) {
+            f.vy *= 0.985;
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.phase) * f.amp * 0.6;
+            f.r *= 0.986;
+            f.alpha *= 0.962;
+            if (f.alpha < 0.015 || f.r < 0.25 || f.y > height + 10) {
+              flakes.splice(i, 1);
+              continue;
+            }
+          } else {
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.phase) * f.amp;
+            if (f.x < -8) f.x = width + 8;
+            else if (f.x > width + 8) f.x = -8;
+            var bin = Math.max(0, Math.min(snowBins.length - 1, Math.round(f.x / BIN_STEP)));
+            if (f.y >= height - snowBins[bin]) {
+              depositSnow(f.x, f.r);
+              flakes[i] = makeFlake(false);
+              f = flakes[i];
+            }
+          }
+        }
+        var drawAlpha = f.alpha * (melting ? 1 : enterProgress);
+        if (f.y > -6 && drawAlpha > 0.01) {
+          anyVisible = true;
+          snowCtx.fillStyle = 'rgba(' + palette.snow + ', ' + drawAlpha.toFixed(3) + ')';
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fill();
+        }
+      }
+
+      if (advance && melting) {
+        var maxDrift = 0;
+        for (var b = 0; b < snowBins.length; b++) {
+          snowBins[b] = Math.max(0, snowBins[b] * 0.968 - 0.05);
+          if (snowBins[b] > maxDrift) maxDrift = snowBins[b];
+        }
+        driftOpacity = Math.max(0, driftOpacity * 0.975 - 0.004);
+        if (maxDrift >= 0.25 && driftOpacity > 0.01) anyVisible = true;
+      }
+
+      drawSnowDrift();
+      return !melting || anyVisible;
+    }
+
+    function loop(timestamp) {
+      var elapsed = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 1000, 0.1) : 0;
+      lastFrameTime = timestamp;
+      var keepGoing = true;
+      if (!document.hidden && winterOn) {
+        if (sweepProgress >= 0) {
+          sweepProgress = Math.min(1, sweepProgress + elapsed / 2.8);
+          var scrub = Math.sin(sweepProgress * Math.PI * 14);
+          var sweepX = -40 + (width + 80) * sweepProgress + scrub * 12;
+          var lift = -Math.max(0, Math.cos(sweepProgress * Math.PI * 14)) * 3;
+          broom.style.transform = 'translate(' + sweepX + 'px, ' + lift + 'px) rotate(' + (scrub * 22 - 8) + 'deg)';
+          for (var j = 0; j < snowBins.length; j++) {
+            if (j * BIN_STEP < sweepX + 20) snowBins[j] = 0;
+          }
+          if (sweepProgress >= 1) {
+            sweepProgress = -1;
+            broom.hidden = true;
+            resetSnowDrift();
+          }
+        } else {
+          snowAge += elapsed;
+          // Time-based accumulation gently grows along the same uneven snowCaps profile.
+          for (var b = 0; b < snowBins.length; b++) {
+            var cap = snowCaps.length === snowBins.length ? snowCaps[b] : MAX_DRIFT;
+            snowBins[b] = Math.min(cap, snowBins[b] + elapsed * 0.32 * (cap / MAX_DRIFT));
+          }
+          sweepBtn.hidden = snowAge < 60;
+          sweepBtn.classList.toggle('is-visible', snowAge >= 60);
+        }
+      }
+      if (!document.hidden) {
+        keepGoing = drawFrame(!prefersReducedMotion());
+      }
+      if (keepGoing) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        melting = false;
+        rafId = 0;
+        if (snowCtx) snowCtx.clearRect(0, 0, width, height);
+      }
+    }
+
+    function setWinterMode(enabled) {
+      if (enabled === winterOn) return;
+      winterOn = enabled;
+      lastFrameTime = 0;
+      sweepProgress = -1;
+      sweepBtn.hidden = true;
+      if (broom) broom.hidden = true;
+      updateTriggerVisibility();
+      if (winterOn) {
+        ensureOverlay();
+        melting = false;
+        enterProgress = 0;
+        driftOpacity = 1;
+        resetSnowDrift();
+        seedFreshFlakes();
+        void overlay.offsetWidth;
+        document.body.classList.add('winter-mode');
+        if (prefersReducedMotion()) {
+          enterProgress = 1;
+          for (var i = 0; i < flakes.length; i++) flakes[i].y = Math.random() * (height - 20);
+          drawFrame(false);
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(loop);
+        }
+      } else {
+        document.body.classList.remove('winter-mode');
+        if (prefersReducedMotion()) {
+          melting = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          if (snowCtx) snowCtx.clearRect(0, 0, width, height);
+        } else {
+          melting = true;
+          if (!rafId) rafId = requestAnimationFrame(loop);
+        }
+      }
+    }
+
+    $(document).on('theme:change', function() {
+      palette = getSnowPalette();
+      if (frostCtx) paintCornerCrystals();
+    });
+
+    $(document).on('profile:change', function(_e, icon) {
+      isSkiActive = icon === 'ski';
+      updateTriggerVisibility();
+    });
+
+    $(document).on('keydown', function(e) {
+      if (e.key === 'Escape' && winterOn &&
+          !$('.side-project-modal.open').length &&
+          !$('#photo-lightbox.open').length) {
+        setWinterMode(false);
+      }
+    });
+  })();
 
 });
 

@@ -78,6 +78,7 @@ html {
 
 /* Skeleton sets the body to 1.5em of the root, 16.8px here. */
 body {
+  background-color: #f7f8fa;
   font-size: var(--fs-body);
 }
 
@@ -345,10 +346,10 @@ h4 {
     display: block;
     width: 100%;
     height: 6.5rem;
-    background: #fff;
+    background: #f7f8fa;
     z-index: 99;
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
+    border-top: 1px solid #e6e8ec;
+    border-bottom: 1px solid #e6e8ec;
   }
 
   .navbar-spacer {
@@ -1328,12 +1329,20 @@ h4 {
   display: flex;
   flex-direction: column;
   aspect-ratio: 1;
-  min-width: 220px;
+  flex: 1 1 0;
+  min-width: 195px;
   max-width: 260px;
-  flex-shrink: 0;
   scroll-snap-align: start;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* When the viewport is too narrow to fit all cards comfortably, widen each
+   card instead of cramping them and let the horizontal rail scroll cleanly. */
+.side-projects-grid.is-overflowing .side-project-card {
+  flex: 0 0 245px;
+  min-width: 245px;
+  max-width: 260px;
 }
 
 .side-project-card:hover {
@@ -1735,8 +1744,15 @@ body.has-overlay {
   }
 
   .side-project-card {
-    min-width: 160px;
-    max-width: 180px;
+    flex: 0 0 210px;
+    min-width: 210px;
+    max-width: 220px;
+  }
+
+  .side-projects-grid.is-overflowing .side-project-card {
+    flex: 0 0 210px;
+    min-width: 210px;
+    max-width: 220px;
   }
 
   .side-project-card-title {
@@ -2096,4 +2112,450 @@ body.has-overlay {
 .ping-icon .fa {
   font-size: 0.85em;
   vertical-align: 0.05em;
+}
+
+/* ================ Theme toggle + Dark mode ================ */
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 1600;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-idle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--accent-strong);
+  transform: scale(1.1);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.theme-toggle svg {
+  position: absolute;
+  top: 7.5px;
+  left: 7.5px;
+  transform-origin: 50% 135%;
+  pointer-events: none;
+  width: 21px;
+  height: 21px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle-moon path,
+.theme-toggle-sun circle {
+  fill: currentColor;
+}
+
+.theme-toggle .theme-toggle-sun { opacity: 0; }
+.theme-toggle .theme-toggle-moon { opacity: 1; }
+html[data-theme="dark"] .theme-toggle .theme-toggle-sun { opacity: 1; }
+html[data-theme="dark"] .theme-toggle .theme-toggle-moon { opacity: 0; }
+
+/* Smooth cross-fade across surfaces, text, borders, and logos only while the
+   user clicks the theme toggle, so normal hover/scroll timings stay crisp. */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    filter 0.4s ease !important;
+}
+
+/* Match the soft off-white page ground so active tabs and timeline rings blend in. */
+ul.tab-nav li .active.button {
+  border-bottom-color: #f7f8fa;
+}
+
+.docs-section .timeline .direction-l .flag:before,
+.docs-section .timeline .direction-r .flag:before {
+  background: #f7f8fa;
+}
+
+.side-project-card {
+  background: #fff;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #95a7ff;
+  --accent-strong: #7b90ff;
+  --icon-idle: #76829b;
+  --accent-wash: rgba(149, 167, 255, 0.16);
+  --accent-wash-solid: #2b385a;
+  --scrollbar-thumb: #39445e;
+  --timeline-rule: #28324a;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0f1421;
+  color: #e5e9f4;
+}
+
+html[data-theme="dark"] .docs-section,
+html[data-theme="dark"] .footer {
+  border-top-color: rgba(196, 212, 248, 0.1);
+}
+
+html[data-theme="dark"] .footer {
+  color: rgba(229, 233, 244, 0.46);
+}
+
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .navbar-spacer {
+  background: #0f1421;
+  border-top-color: rgba(196, 212, 248, 0.1);
+  border-bottom-color: rgba(196, 212, 248, 0.1);
+}
+
+html[data-theme="dark"] .navbar-link {
+  color: #e5e9f4;
+}
+
+html[data-theme="dark"] .main-description .social-icon,
+html[data-theme="dark"] .footer .social-icon {
+  color: #e5e9f4;
+}
+
+html[data-theme="dark"] .spml-logo,
+html[data-theme="dark"] .mllab-logo {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-theme="dark"] ul.tab-nav {
+  border-bottom-color: rgba(196, 212, 248, 0.22);
+}
+
+html[data-theme="dark"] .button,
+html[data-theme="dark"] button {
+  color: rgba(229, 233, 244, 0.84);
+  border-color: rgba(196, 212, 248, 0.22);
+}
+
+html[data-theme="dark"] .button:hover,
+html[data-theme="dark"] .button:focus {
+  color: #fff;
+  border-color: rgba(196, 212, 248, 0.45);
+}
+
+html[data-theme="dark"] ul.tab-nav li .active.button {
+  border-bottom-color: #0f1421;
+  color: var(--accent-strong);
+}
+
+html[data-theme="dark"] .paper-image-container {
+  background: #fff;
+  border-color: rgba(196, 212, 248, 0.18);
+}
+
+html[data-theme="dark"] .paper-image-container:hover {
+  box-shadow:
+    0 0 12px rgba(4, 8, 20, 0.55),
+    0 0 24px rgba(4, 8, 20, 0.35);
+}
+
+html[data-theme="dark"] .side-project-card {
+  background: #161c2d;
+  border-color: rgba(196, 212, 248, 0.13);
+}
+
+html[data-theme="dark"] .side-project-card:hover {
+  box-shadow:
+    0 0 12px rgba(4, 8, 20, 0.55),
+    0 0 24px rgba(4, 8, 20, 0.35);
+}
+
+html[data-theme="dark"] .side-project-card-image {
+  background: #1b2236;
+}
+
+html[data-theme="dark"] .side-project-card-footer {
+  border-top-color: rgba(196, 212, 248, 0.09);
+}
+
+html[data-theme="dark"] .side-project-card-subtitle {
+  color: rgba(229, 233, 244, 0.56);
+}
+
+html[data-theme="dark"] .side-project-github-link {
+  color: rgba(229, 233, 244, 0.8);
+}
+
+html[data-theme="dark"] .side-projects-scrollbar-track {
+  background: rgba(196, 212, 248, 0.1);
+}
+
+html[data-theme="dark"] .side-projects-scrollbar:hover .side-projects-scrollbar-track,
+html[data-theme="dark"] .side-projects-scrollbar.is-dragging .side-projects-scrollbar-track {
+  background: rgba(196, 212, 248, 0.16);
+}
+
+html[data-theme="dark"] .side-projects-scrollbar-thumb {
+  background: rgba(196, 212, 248, 0.3);
+}
+
+html[data-theme="dark"] .side-project-modal-content {
+  background: #161c2d;
+  color: #e5e9f4;
+}
+
+html[data-theme="dark"] .side-project-modal-header {
+  border-bottom-color: rgba(196, 212, 248, 0.11);
+}
+
+html[data-theme="dark"] .side-project-modal-subtitle,
+html[data-theme="dark"] .side-project-modal-github-btn {
+  color: rgba(229, 233, 244, 0.62);
+}
+
+html[data-theme="dark"] .side-project-modal-date {
+  color: rgba(229, 233, 244, 0.46);
+}
+
+html[data-theme="dark"] .side-project-modal-close {
+  color: rgba(229, 233, 244, 0.68);
+}
+
+html[data-theme="dark"] .side-project-modal-body > p:first-child {
+  color: rgba(229, 233, 244, 0.8);
+}
+
+html[data-theme="dark"] .side-project-modal-body h2 {
+  border-bottom-color: rgba(196, 212, 248, 0.11);
+}
+
+html[data-theme="dark"] .side-project-modal-body pre {
+  background: #0f1421;
+  border-color: rgba(196, 212, 248, 0.09);
+}
+
+html[data-theme="dark"] .side-project-modal-body code {
+  background: rgba(196, 212, 248, 0.09);
+}
+
+html[data-theme="dark"] .timeline .flag {
+  --flag-plate: #222c45;
+  color: #eef1fa;
+  box-shadow: 0 0 0 1px rgba(196, 212, 248, 0.22), 0 2px 8px rgba(4, 8, 20, 0.35);
+}
+
+html[data-theme="dark"] .docs-section .timeline .direction-l .flag:before,
+html[data-theme="dark"] .docs-section .timeline .direction-r .flag:before {
+  background: #0f1421;
+}
+
+html[data-theme="dark"] .timeline .time {
+  background: #1d263b;
+  color: rgba(229, 233, 244, 0.84);
+}
+
+@media screen and (max-width: 660px) {
+  html[data-theme="dark"] .timeline .flag {
+    --flag-plate: #222c45;
+  }
+
+  html[data-theme="dark"] .docs-section .timeline .desc,
+  html[data-theme="dark"] .docs-section .timeline .direction-l .desc,
+  html[data-theme="dark"] .docs-section .timeline .direction-r .desc {
+    background: #1c2438;
+    box-shadow: 0 0 0 1px rgba(196, 212, 248, 0.15);
+  }
+}
+
+html[data-theme="dark"] .service-label {
+  color: rgba(229, 233, 244, 0.74);
+}
+
+html[data-theme="dark"] .service-item {
+  background: rgba(149, 167, 255, 0.15);
+}
+
+html[data-theme="dark"] .service-years,
+html[data-theme="dark"] .service-more {
+  color: rgba(229, 233, 244, 0.5);
+}
+
+html[data-theme="dark"] #floating-toc a::before {
+  background: #46526d;
+}
+
+html[data-theme="dark"] #floating-toc:is(:hover, :has(:focus-visible)) a {
+  color: #a6b2cc;
+}
+
+html[data-theme="dark"] #hobbies-hint {
+  color: rgba(229, 233, 244, 0.48) !important;
+}
+
+/* ================ Winter easter egg (snow + corner crystals) ================ */
+.winter-trigger {
+  position: fixed;
+  top: 18px;
+  right: 60px;
+  z-index: 1600;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(14px) scale(0.72) scaleY(1.18);
+  pointer-events: none;
+  transition: opacity 0.65s ease, transform 0.7s ease-in, filter 0.65s ease, color 0.18s ease;
+}
+
+.winter-trigger.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1) scaleY(1);
+  pointer-events: auto;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, color 0.18s ease;
+}
+
+.winter-trigger:hover,
+.winter-trigger:focus-visible {
+  color: var(--accent-strong);
+  transform: translateY(0) scale(1.12);
+}
+
+.winter-trigger:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.winter-trigger[aria-pressed="true"] {
+  color: var(--accent-strong);
+}
+
+.winter-trigger svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.winter-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1500;
+}
+
+.winter-snow,
+.winter-frost-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Corner crystals crystallize in softly and blur-melt away when turned off. */
+.winter-frost-canvas {
+  opacity: 0;
+  filter: blur(2.5px);
+  transition: opacity 1.3s ease-out, filter 1.3s ease-out;
+}
+
+body.winter-mode .winter-frost-canvas {
+  opacity: 1;
+  filter: blur(0px);
+  transition: opacity 1.1s ease-in, filter 1.1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .winter-trigger,
+  .winter-frost-canvas {
+    transition: none;
+    filter: none;
+  }
+}
+
+/* The quiet outline control appears only once the snow is deep enough. */
+.winter-sweep-trigger {
+  top: auto;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: 24px;
+  width: 44px;
+  height: 44px;
+}
+.winter-sweep-trigger[hidden], .winter-broom[hidden] { display: none; }
+.winter-broom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 45px;
+  transform-origin: 55% 90%;
+  will-change: transform;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.16));
+}
+.winter-broom svg { width: 100%; height: 100%; }
+
+.winter-sweep-trigger .winter-broom-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Snow crystals fall into place, then soften and melt down when dismissed. */
+.winter-trigger:not(.winter-sweep-trigger) {
+  transform-origin: 50% 100%;
+  transform: translateY(16px) scale(1.15, 0.12);
+  filter: blur(3px);
+  transition: opacity 0.4s ease-in, transform 0.55s ease-in, filter 0.5s ease-in;
+}
+.winter-trigger:not(.winter-sweep-trigger).is-visible {
+  transform: translateY(0) rotate(0);
+  filter: blur(0);
+  animation: winter-crystal-fall 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes winter-crystal-fall {
+  from { opacity: 0; transform: translateY(-36px) rotate(-120deg) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-trigger:not(.winter-sweep-trigger),
+  .winter-trigger:not(.winter-sweep-trigger).is-visible {
+    animation: none;
+    transition: none;
+    transform: none;
+    filter: none;
+  }
 }
