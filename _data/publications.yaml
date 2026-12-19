@@ -13,6 +13,7 @@ papers:
   - title: "Blending experimental electron density information to protein-ligand interactions"
     authors: "<b>Seonghyun Park</b>, Shuan Chen, Jun Jin Choong, Noboru Kuno, Gyubok Lee, Kaushalya Madhawa, Keisuke Ozawa, Hikaru Shindo, Sungsoo Ahn"
     venue:
+      - name: "ICLR 2027"
       - name: "NeurIPS 2026 Workshop, AI4DD"
         url: "https://ai4dd-neurips2026.github.io/"
     paper_pdf: "/assets/publications/_preprint_CoDE.pdf"
