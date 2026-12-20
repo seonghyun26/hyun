@@ -933,15 +933,32 @@ html[data-theme="dark"] .instrument-art {
   touch-action: pan-y;
 }
 
+/* Match the first row to the player so captions never shift the arrows. */
+.music-strip {
+  --player-width: 100%;
+  --video-gap: 20px;
+  grid-template-rows: max-content 1fr;
+}
+
+.music-strip::before {
+  content: "";
+  grid-area: 1 / 2;
+  width: var(--player-width);
+  aspect-ratio: 16 / 9;
+}
+
+.music-window { grid-area: 1 / 2 / 3; }
+.music-strip .strip-arrow { grid-row: 1; }
+
 #music-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  gap: 20px;
+  grid-auto-columns: var(--player-width);
+  gap: var(--video-gap);
 }
 
 @media (min-width: 750px) {
-  #music-track { grid-auto-columns: calc(50% - 10px); }
+  .music-strip { --player-width: calc((100% - var(--video-gap)) / 2); }
 }
 
 .hobby-item { min-width: 0; }
@@ -1029,7 +1046,7 @@ html[data-theme="dark"] .instrument-art {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--arrow-gap);
+  column-gap: var(--arrow-gap);
 }
 
 #photo-track {
