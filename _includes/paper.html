@@ -1,0 +1,87 @@
+<div class="paper">
+  <div class="row">
+    {% if paper.thumbnail %}
+    <div class="four columns">
+      <div class="paper-image-container">
+        {% if paper.paper_pdf %}
+          <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">
+            <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
+          </a>
+        {% elsif paper.page %}
+          <a href="{{ paper.page }}" target="_blank">
+            <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
+          </a>
+        {% else %}
+          <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+    <div class="{% if paper.thumbnail %}eight{% else %}twelve{% endif %} columns">
+    {% else %}
+    <div class="twelve columns">
+    {% endif %}
+      <p class="title">
+        {% if paper.paper_pdf %}
+          <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank"><b>{{ paper.title }}</b></a>
+        {% elsif paper.page %}
+          <a href="{{ paper.page }}" target="_blank"><b>{{ paper.title }}</b></a>
+        {% else %}
+          <b>{{ paper.title }}</b>
+        {% endif %}
+      </p>
+      {% assign author_text = paper.authors %}
+      {% for author in site.data.authors.authors %}
+        {% if author.homepage and author.homepage != "" %}
+          {% assign author_link = '<a href="' | append: author.homepage | append: '" target="_blank" class="author-link">' | append: author.name | append: '</a>' %}
+          {% assign author_text = author_text | replace: author.name, author_link %}
+        {% endif %}
+      {% endfor %}
+      <p class="authors">{{ author_text }}</p>
+      <p class="venue"><i>
+        {%- for v in paper.venue -%}
+          {%- if v.url -%}<a href="{{ v.url }}" target="_blank" class="venue-link">{{ v.name }}</a>{%- else -%}{{ v.name }}{%- endif -%}
+          {%- if v.note %} ({{ v.note }}){% endif -%}
+          {%- unless forloop.last -%}<br>{%- endunless -%}
+        {%- endfor -%}
+      </i></p>
+      <div class="paper-buttons">
+        {% if paper.page %}
+          <a class="button" href="{{ paper.page }}" target="_blank"><i class="fa fa-flask" aria-hidden="true"></i> Project page</a>
+        {% endif %}
+
+        {% if paper.paper_pdf %}
+          <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">{% include icon-paper.svg %} Paper</a>
+        {% endif %}
+
+        {% if paper.arxiv %}
+          <a class="button" href="{{ paper.arxiv }}" target="_blank"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
+        {% endif %}
+
+        {% if paper.slides %}
+          <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i> Slides</a>
+        {% endif %}
+
+        {% if paper.poster %}
+          <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank"><i class="fa fa-picture-o" aria-hidden="true"></i> Poster</a>
+        {% endif %}
+
+        {% if paper.video %}
+          <a class="button" href="{{ paper.video }}" target="_blank"><i class="fa fa-video-camera" aria-hidden="true"></i> Video</a>
+        {% endif %}
+
+        {% if paper.code %}
+          <a class="button" href="{{ paper.code }}" target="_blank"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+        {% endif %}
+
+        {% if paper.data %}
+          <a class="button" href="{{ paper.data }}" target="_blank"><i class="fa fa-database" aria-hidden="true"></i> Data</a>
+        {% endif %}
+
+        {% if paper.cite_key %}
+          <button type="button" class="button copy-bib" aria-label="Copy BibTeX for {{ paper.title | escape }}"><i class="fa fa-copy" aria-hidden="true"></i> <span aria-live="polite">BibTeX</span></button>
+          <template class="citation">{% include citation.bib %}</template>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

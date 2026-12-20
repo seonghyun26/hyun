@@ -6,7 +6,8 @@ Create the dedicated conda environment once, from the repository root:
 conda env create -f resume/environment.yml
 ```
 
-Edit `resume/Seonghyun_Park_CV.yaml`, then compile:
+Edit publications in `_data/publications.yaml` and other sections in
+`resume/Seonghyun_Park_CV.yaml`, then compile:
 
 ```bash
 bash resume/make.sh
@@ -14,6 +15,11 @@ bash resume/make.sh
 
 The script selects the `cv` environment automatically; activation is optional.
 PDF, Typst, Markdown, HTML, and page previews are written to `resume/output/`.
+The build merges all website papers in file order, regardless of the Selected
+tab. It converts bold author names and contribution symbols, lists the first
+venue plus any additional venues with notes, and derives DOIs from arXiv links.
+Only the temporary RenderCV input receives the generated publication section.
+
 Rendering takes place in a temporary directory using RenderCV's built-in
 templates plus the overrides in `templates/classic/`. The publication
 override gives publications the full text width without reserving a date column.

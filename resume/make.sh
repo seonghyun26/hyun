@@ -14,7 +14,7 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 mkdir -p "$OUT_DIR"
-cp "$SCRIPT_DIR/$CV_FILE" "$TMP_DIR/$CV_FILE"
+"$CONDA_BIN" run --no-capture-output -n cv python "$SCRIPT_DIR/_prepare_cv.py" "$TMP_DIR/$CV_FILE"
 cp -R "$SCRIPT_DIR/templates/classic" "$TMP_DIR/"
 
 # The cv conda environment pins RenderCV with the bundled Typst compiler.

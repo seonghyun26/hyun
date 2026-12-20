@@ -1,0 +1,4 @@
+<button type="button" class="copy-email" data-email="{{ site.data.main_info.email | escape }}" title="Copy email address">
+  {{ site.data.main_info.email | replace: '[at]', '<span class="email-sep">[at]</span>' | replace: '[dot]', '<span class="email-sep">[dot]</span>' }}
+  <span role="status"></span>
+</button>

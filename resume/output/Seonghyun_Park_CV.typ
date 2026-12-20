@@ -246,7 +246,7 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
 
     #strong[#emph[Seonghyun Park]], Shuan Chen, Jun Jin Choong, Noboru Kuno, Gyubok Lee, Kaushalya Madhawa, Keisuke Ozawa, Hikaru Shindo, Sungsoo Ahn
 
-    ICLR 2027
+    ICLR 2027 (#link("https://doi.org/10.48550/arXiv.2610.14862")[10.48550\/arXiv.2610.14862])
 
   ],
 )
@@ -296,7 +296,7 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
   main-column-second-row: [
     #text(size: 11pt)[#strong[Learning Collective Variables from BioEmu with Time-lagged Generation]]
 
-    #strong[#emph[Seonghyun Park]], Kiyoung Seong, Soojung Yang, Rafael Gomez-Bombarelli, Sungsoo Ahn
+    #strong[#emph[Seonghyun Park]], Kiyoung Seong, Soojung Yang, Rafael Gómez-Bombarelli, Sungsoo Ahn
 
     ICLR 2026 (#link("https://doi.org/10.48550/arXiv.2507.07390")[10.48550\/arXiv.2507.07390])
 
@@ -307,7 +307,7 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
   [ ],
   [ ],
   main-column-second-row: [
-    #text(size: 11pt)[#strong[Transition Path Sampling with Improved Off-Policy Training of Diffusion Path Samplers]]
+    #text(size: 11pt)[#strong[Transition path sampling with improved off-policy training of diffusion path samplers]]
 
     Kiyoung Seong, #strong[#emph[Seonghyun Park]], Seonghwan Kim, Woo Youn Kim, Sungsoo Ahn
 
@@ -324,7 +324,7 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
 
     #strong[#emph[Seonghyun Park]]#super[†], Narae Ryu#super[†], Gahee Kim, Dongyeop Woo, Se-Young Yun#super[‡], Sungsoo Ahn#super[‡]
 
-    TMLR 2024, NeurIPS 2023 Workshop GLFrontiers Oral (#link("https://doi.org/10.48550/arXiv.2310.07430")[10.48550\/arXiv.2310.07430])
+    TMLR 2024, NeurIPS 2023 Workshop, GLFrontiers Oral (#link("https://doi.org/10.48550/arXiv.2310.07430")[10.48550\/arXiv.2310.07430])
 
   ],
 )

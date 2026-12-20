@@ -368,64 +368,198 @@ $(document).ready(function() {
     }
   });
 
-  // The hobbies section starts collapsed, but a hidden iframe still loads, so a
-  // dozen YouTube players were being fetched on every visit - far and away the
-  // most expensive thing on the page, and all of it before anyone asked for it.
-  // Give them their src when the section is opened.
-  function loadHobbyVideos() {
-    if ($('#hobbies-toggle').attr('aria-expanded') !== 'true' ||
-        !$('#hobbies-music').hasClass('active')) return;
-    $('#hobbies-content iframe[data-src]').each(function() {
-      this.src = this.getAttribute('data-src');
-      this.removeAttribute('data-src');
+  // Keep only the visible players mounted. Sliding preserves the player that
+  // stays on screen; leaving Music removes the frames and stops playback.
+  function initMusic(panel) {
+    var track = panel.querySelector('#music-track');
+    var templates = Array.from(panel.querySelectorAll('template[data-instrument]'));
+    var filters = panel.querySelectorAll('.music-filters button');
+    var arrows = panel.querySelectorAll('.strip-arrow');
+    var desktop = window.matchMedia('(min-width: 750px)');
+    var playlist = templates;
+    var start = 0;
+    var animation;
+
+    function videoAt(index) {
+      var position = (index + playlist.length) % playlist.length;
+      return playlist[position].content.firstElementChild.cloneNode(true);
+    }
+
+    function render() {
+      if (animation) animation.cancel();
+      animation = null;
+      track.replaceChildren();
+      if (!panel.classList.contains('active')) return;
+      var count = Math.min(playlist.length, desktop.matches ? 2 : 1);
+      for (var i = 0; i < count; i++) track.append(videoAt(start + i));
+      arrows.forEach(function(button) { button.disabled = playlist.length < 2; });
+    }
+
+    function slide(direction) {
+      if (animation || playlist.length < 2) return;
+      var forward = direction === 1;
+      var outgoing = forward ? track.firstElementChild : track.lastElementChild;
+      if (forward) track.append(videoAt(start + track.childElementCount));
+      else track.prepend(videoAt(start - 1));
+      start = (start + direction + playlist.length) % playlist.length;
+      var distance = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      var frames = [{transform: 'translateX(0)'}, {transform: 'translateX(-' + distance + 'px)'}];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        outgoing.remove();
+        return;
+      }
+      animation = track.animate(forward ? frames : frames.reverse(), {
+        duration: 450, easing: 'ease-in-out', fill: 'both'
+      });
+      animation.onfinish = function() {
+        outgoing.remove();
+        this.cancel();
+        animation = null;
+      };
+    }
+
+    filters.forEach(function(button) {
+      button.addEventListener('click', function() {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        filters.forEach(function(other) { other.setAttribute('aria-pressed', other === button); });
+        var instrument = button.dataset.instrument;
+        playlist = templates.filter(function(video) {
+          return instrument === 'all' || video.dataset.instrument === instrument;
+        });
+        start = 0;
+        render();
+      });
     });
+    arrows.forEach(function(button) {
+      button.addEventListener('click', function() {
+        slide(button.classList.contains('strip-next') ? 1 : -1);
+      });
+    });
+    // Swipes over the captions leave the YouTube controls untouched.
+    var touch;
+    track.addEventListener('touchstart', function(event) {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive: true});
+    track.addEventListener('touchend', function(event) {
+      if (!touch) return;
+      var dx = event.changedTouches[0].clientX - touch.clientX;
+      var dy = event.changedTouches[0].clientY - touch.clientY;
+      if (Math.abs(dx) > Math.max(40, Math.abs(dy))) slide(dx < 0 ? 1 : -1);
+      touch = null;
+    });
+    desktop.addEventListener('change', render);
+    new MutationObserver(render).observe(panel, {attributes: true, attributeFilter: ['class']});
+    render();
   }
 
-  // Unload hidden players to stop playback, including before a player is ready.
-  // Keep their URLs for lazy loading when Music becomes visible again.
-  function stopHobbyVideos() {
-    $('#hobbies-content iframe[src]').each(function() {
-      this.setAttribute('data-src', this.getAttribute('src'));
-      this.removeAttribute('src');
-    });
-  }
+  var musicPanel = document.getElementById('hobbies-music');
+  if (musicPanel) initMusic(musicPanel);
 
-  // Bind directly: the tab library stops the click from bubbling to ancestors.
-  $('#hobbies-content .tab-nav .button').on('click', function() {
-    if ($(this).attr('data-ref') === '#hobbies-music') loadHobbyVideos();
-    else stopHobbyVideos();
-  });
-
-  // Keep the hint's space stable so fading it out never jumps the content.
-  $('#hobbies-toggle').on('click keydown', function(e) {
-    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-    if (e.repeat) return;
-    e.preventDefault();
-    var expanded = $(this).attr('aria-expanded') !== 'true';
-    var reducedMotion = window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $(this).attr('aria-expanded', String(expanded));
-    if (expanded) loadHobbyVideos();
-    else stopHobbyVideos();
-    // Interrupt from the current height instead of queuing extra toggles.
-    $('#hobbies-content').stop(true, false).slideToggle(reducedMotion ? 0 : 550, 'swing');
-    var $hint = $('#hobbies-hint').stop(true, false).attr('aria-hidden', String(expanded));
-    if (expanded) {
-      // Opening: the hint has done its job, so it gets out of the way quickly.
-      $hint.fadeTo(reducedMotion ? 0 : 180, 0);
-    } else {
-      // Closing: it used to snap back while the section was still sliding away.
-      // Let it surface at the fold's own pace, a beat after the fold starts.
-      $hint.delay(reducedMotion ? 0 : 120).fadeTo(reducedMotion ? 0 : 430, 1);
+  $('.copy-bib').on('click', async function() {
+    var citation = this.nextElementSibling.content.textContent.trim();
+    var label = this.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(citation);
+      label.textContent = 'Copied!';
+      clearTimeout(this.resetLabel);
+      this.resetLabel = setTimeout(function() { label.textContent = 'BibTeX'; }, 1800);
+    } catch (error) {
+      window.prompt('Copy BibTeX', citation);
     }
   });
 
+  var gallery = document.getElementById('photo-gallery');
+  var allPhotos = Array.from(document.querySelectorAll('#photo-gallery .photo-item'));
+  var photoItems = allPhotos;
+  var currentPhotoIndex = 0;
+  var photoTrigger = null;
+
+  if (gallery) {
+    var track = document.getElementById('photo-track');
+    // Feature the chosen photographs first without reordering the archive.
+    var slides = allPhotos.slice().sort(function(a, b) {
+      return Number(b.hasAttribute('data-featured')) - Number(a.hasAttribute('data-featured'));
+    });
+    slides.forEach(function(item, index) {
+      var slide = item.cloneNode(true);
+      slide.hidden = false;
+      slide.addEventListener('click', function() {
+        photoItems = slides;
+        showPhoto(index);
+        photoTrigger = slide;
+      });
+      track.appendChild(slide);
+    });
+
+    var $track = $(track);
+    // Recycle offscreen slides while keeping the visible photos in place.
+    // The original elements retain their lightbox and map listeners.
+    function bufferSlides() {
+      if (slides.length < 2 || !track.clientWidth || $track.hasClass('is-sliding')) return;
+      var page = track.clientWidth + 4;
+      var left = track.scrollLeft;
+      var right = track.scrollWidth - track.clientWidth - left;
+      if (Math.min(left, right) >= page - 1) return;
+      var count = Math.floor(slides.length / 2);
+      var stride = track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+      if (count * stride < page) return;
+      var atStart = left < right;
+      for (var i = 0; i < count; i++) {
+        if (atStart) track.prepend(track.lastElementChild);
+        else track.append(track.firstElementChild);
+      }
+      track.scrollLeft = left + (atStart ? 1 : -1) * count * stride;
+    }
+    new ResizeObserver(bufferSlides).observe(track);
+    $track.on('scroll', bufferSlides);
+    $track.on('pointerdown wheel', function() {
+      $track.stop(true).removeClass('is-sliding');
+    });
+    $('.photo-strip .strip-arrow').on('click', function() {
+      $track.stop(true).removeClass('is-sliding');
+      bufferSlides();
+      var direction = this.classList.contains('strip-next') ? 1 : -1;
+      var left = track.scrollLeft + direction * (track.clientWidth + 4);
+      var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 540;
+      $track.addClass('is-sliding').animate({
+        scrollLeft: left
+      }, duration, 'swing', function() {
+        $track.removeClass('is-sliding');
+        bufferSlides();
+      });
+    });
+
+    $('#photos-toggle').on('click', function() {
+      var archive = document.getElementById('photo-archive');
+      var opening = document.getElementById('hobbies-photos').classList.toggle('archive-open');
+      archive.inert = !opening;
+      document.querySelector('.strip-fold').inert = opening;
+      this.setAttribute('aria-expanded', opening);
+      this.textContent = opening ? 'Hide photos' : 'All photos (' + allPhotos.length + ')';
+    });
+
+    var mapElement = document.getElementById('photo-map');
+    var mapObserver = new IntersectionObserver(function(entries) {
+      if (!entries[0].isIntersecting) return;
+      mapObserver.disconnect();
+      import('./photo-map.js').then(function(module) {
+        return module.createMap(mapElement, allPhotos, function(index, trigger) {
+          photoItems = allPhotos;
+          showPhoto(index);
+          photoTrigger = trigger;
+        });
+      }).catch(function() {
+        mapElement.textContent = 'The photo map could not load.';
+      });
+    });
+    mapObserver.observe(mapElement);
+  }
+
   // Hidden lazy images start loading only when their rows are revealed.
-  $('.photos-more').on('click', function() {
-    var gallery = document.getElementById('photo-gallery');
-    var remaining = gallery.querySelectorAll('.photo-item[hidden]');
+  $('#photo-archive .photos-more').on('click', function() {
+    var remaining = allPhotos.filter(function(item) { return item.hidden; });
     var startTop = this.getBoundingClientRect().top;
-    var count = Math.min(Number(this.dataset.batch), remaining.length);
+    var count = Math.min(Number(gallery.dataset.batch), remaining.length);
     for (var i = 0; i < count; i++) remaining[i].hidden = false;
     if (gallery.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (count < remaining.length) {
@@ -442,47 +576,35 @@ $(document).ready(function() {
       }
     }
     if (count) remaining[0].focus({ preventScroll: true });
-    if (count === remaining.length) this.remove();
-  });
-
-  // Photo lightbox
-  var photoItems = [];
-  var currentPhotoIndex = 0;
-  var photoTrigger = null;
-
-  $('.photo-item').each(function() {
-    photoItems.push({
-      src: $(this).find('img').attr('src'),
-      alt: $(this).find('img').attr('alt') || '',
-      caption: $(this).find('.photo-caption').text() || '',
-      location: $(this).find('.photo-location').text() || '',
-      camera: $(this).data('camera') || '',
-      date: $(this).data('date') || ''
-    });
+    this.hidden = count === remaining.length;
   });
 
   function showPhoto(index) {
     if (photoItems.length === 0) return;
     currentPhotoIndex = (index + photoItems.length) % photoItems.length;
-    var photo = photoItems[currentPhotoIndex];
+    var item = photoItems[currentPhotoIndex];
+    var image = item.querySelector('img');
+    var photo = {
+      src: image.src,
+      alt: image.alt,
+      caption: $(item).find('.photo-caption').text(),
+      location: $(item).find('.photo-location').text(),
+      camera: item.dataset.camera,
+      date: item.dataset.date
+    };
     var $lb = $('#photo-lightbox');
     var opening = !$lb.hasClass('open');
     if (opening) photoTrigger = document.activeElement;
     $lb.find('.photo-lightbox-content img').attr({ src: photo.src, alt: photo.alt });
     $lb.find('.photo-lightbox-caption').text(photo.caption);
-    $lb.find('.photo-lightbox-location').text(photo.location);
-    var $date = $lb.find('.photo-lightbox-date');
-    if (photo.date) {
-      $date.html('<i class="fa fa-calendar"></i> ' + photo.date).show();
-    } else {
-      $date.hide();
+    function setDetail(field, value) {
+      var $field = $lb.find('.photo-lightbox-' + field);
+      $field.toggle(!!value).attr('title', value || '').find('span').text(value || '');
     }
-    var $camera = $lb.find('.photo-lightbox-camera');
-    if (photo.camera) {
-      $camera.html('<i class="fa fa-camera"></i> ' + photo.camera).show();
-    } else {
-      $camera.hide();
-    }
+    setDetail('date', photo.date);
+    setDetail('location', photo.location.trim());
+    setDetail('camera', photo.camera);
+    setDetail('settings', item.dataset.settings);
     lockPageScroll();
     $lb.addClass('open').attr('aria-hidden', 'false');
     if (opening) $lb.find('.photo-lightbox-close')[0].focus({ preventScroll: true });
@@ -496,8 +618,9 @@ $(document).ready(function() {
     photoTrigger = null;
   }
 
-  $('.photo-item').on('click', function() {
-    showPhoto($(this).data('photo-index'));
+  $('#photo-gallery .photo-item').on('click', function() {
+    photoItems = allPhotos;
+    showPhoto(photoItems.indexOf(this));
     // Some browsers do not focus a button on pointer activation.
     photoTrigger = this;
   });
@@ -1477,9 +1600,25 @@ $(document).ready(function() {
 // The address is published as "user [at] host [dot] tld" so it never sits in
 // the page as a scrapeable mailto; it is put together only when clicked.
 $(function () {
+  function emailAddress(button) {
+    return button.dataset.email.replace(/\s*\[at\]\s*/g, '@').replace(/\s*\[dot\]\s*/g, '.');
+  }
+
   $('.ping-mail').on('click', function (event) {
     event.preventDefault();
-    var address = this.dataset.email.replace(/\s*\[at\]\s*/g, '@').replace(/\s*\[dot\]\s*/g, '.');
-    window.location.href = 'mailto:' + address;
+    window.location.href = 'mailto:' + emailAddress(this);
+  });
+
+  $('.copy-email').on('click', async function() {
+    var address = emailAddress(this);
+    var message = this.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(address);
+      clearTimeout(this.resetLabel);
+      message.textContent = 'Copied!';
+      this.resetLabel = setTimeout(function() { message.textContent = ''; }, 1600);
+    } catch (error) {
+      window.prompt('Copy email address', address);
+    }
   });
 });

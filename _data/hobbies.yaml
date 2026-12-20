@@ -1,71 +1,86 @@
 hobbies:
-  # Use "youtube" for a video, "image" for a photo, or "emoji" for a placeholder.
-  # YouTube URLs should be in embed format: https://www.youtube.com/embed/VIDEO_ID
-
+  # One of bass, drums, guitar, violin. Entries without a video stay unpublished.
   - title: "? - Måneskin"
     description: "Drum cover 🥁"
+    instrument: drums
     emoji: "🥁"
 
   - title: "Goldfish - HANRORO"
     description: "Alive 251 - Homage Vol.1 🎸"
+    instrument: bass
     youtube: "https://youtu.be/NNDGm8JVGJ4"
 
   - title: "Don't be afraid to fall - HANRORO"
     description: "Alive 251 - Homage Vol.1 🎸"
+    instrument: bass
     youtube: "https://youtu.be/obOtqXJGTCE"
 
   - title: "Drowning - WOODZ"
     description: "Drum cover 🥁"
+    instrument: drums
     youtube: "https://youtu.be/OG7Op0R0XNQ"
 
   - title: "Hi Bully - TOUCHED"
     description: "Band 스치듯 (SEUCHIDT)🔥"
+    instrument: bass
     youtube: "https://youtu.be/bMvOorslhKA"
 
   - title: "Highlight - TOUCHED"
     description: "Band 스치듯 (SEUCHIDT)🔥"
+    instrument: bass
     youtube: "https://youtu.be/8V-xgcR8G7Y"
 
   - title: "Back in Time - Nerd Connection"
     description: "Band CHECKSHIRTS 🏁"
+    instrument: guitar
     youtube: "https://youtu.be/kLXU73_YnQY"
 
   - title: "Flying, Deep in the Night (깊은 밤을 날아서) - Kyuhyun"
     description: "Band CHECKSHIRTS 🏁"
+    instrument: guitar
     youtube: "https://youtu.be/UgRHygZeHKM"
 
   # - title: "If I have only you (그대만 있다면) - Nerd Connection"
   #   description: "Band CHECKSHIRTS 🏁"
+  #   instrument: guitar
   #   youtube: "https://youtu.be/JSC378o0TMM"
 
   - title: "Finale from Pictures at an Exhibition - Mussorgsky"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/34Bb_ASCWXQ"
 
   - title: "Danzón No. 2 - Arturo Márquez"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/Bpgakbl8fHo"
 
   - title: "Shostakovich Suite for Variety Orchestra (Excerpts)"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/w8U98_EMHaM"
 
   - title: "WANNABE - ITZY"
     description: "Drum cover 🥁"
+    instrument: drums
     youtube: "https://youtu.be/879BlbPZ-T0"
 
   - title: "Can-Can"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/vm8kUjOfy3w"
 
   - title: "Disney Medley"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/-kk8wiLc5Jo"
 
   - title: "Theme from Jurassic Park"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/vH9a0BCY7bM"
-  
+
   - title: "Voices of Spring Waltz - Johann Strauss II"
     description: "Orchestra, HanUlRim 🎻"
+    instrument: violin
     youtube: "https://youtu.be/pE3xTRUMxsQ"

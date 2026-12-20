@@ -1,0 +1,7 @@
+@{% if paper.journal %}article{% else %}inproceedings{% endif %}{ {{- paper.cite_key }},
+  title = {% raw %}{{{% endraw %}{{ paper.title | escape }}}},
+  author = { {{- paper.authors | strip_html | remove: '†' | remove: '‡' | replace: ', ', ' and ' | escape -}} },
+  {% if paper.journal %}journal = { {{- paper.journal | escape -}} }{% else %}booktitle = { {{- paper.booktitle | escape -}} }{% endif %},
+  year = { {{- paper.venue.first.name | split: ' ' | slice: 1 | first -}} },
+  url = { {{- paper.arxiv -}} }
+}

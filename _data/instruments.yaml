@@ -1,0 +1,28 @@
+- id: bass
+  image: fender-jazz-bass.webp
+  name: "1970s Fender Jazz Bass"
+  author: "Patrick Scales and Djhé"
+  source: "https://commons.wikimedia.org/wiki/File:70%27s_Fender_Jazz_Bass.png"
+  license: "Public domain"
+  license_url: "https://commons.wikimedia.org/wiki/Help:Public_domain"
+- id: drums
+  image: asba-rive-gauche.webp
+  name: "ASBA Rive Gauche, Teck Me Out"
+  author: "Leoloisy"
+  source: "https://commons.wikimedia.org/wiki/File:ASBA_kit_Rive_Gauche_Finition_Teck_Me_Out.png"
+  license: "CC BY-SA 4.0"
+  license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+- id: guitar
+  image: fender-stratocaster.webp
+  name: "Fender Road Worn 50s Stratocaster"
+  author: "irish10567 and Skimel"
+  source: "https://commons.wikimedia.org/wiki/File:Fender_Road_Worn_50s_relic_Stratocaster_(2009-01-17_08.54.55_by_irish10567)_transparency.png"
+  license: "CC BY 2.0"
+  license_url: "https://creativecommons.org/licenses/by/2.0/"
+- id: violin
+  image: violin-vl100.webp
+  name: "VL100 violin"
+  author: "Arbaras Gergeners"
+  source: "https://commons.wikimedia.org/wiki/File:Violin_VL100_(cropped).png"
+  license: "CC0"
+  license_url: "https://creativecommons.org/publicdomain/zero/1.0/"

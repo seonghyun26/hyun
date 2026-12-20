@@ -11,6 +11,8 @@ papers:
   #   selected: y
 
   - title: "Blending experimental electron density information to protein-ligand interactions"
+    cite_key: park2027code
+    booktitle: "International Conference on Learning Representations"
     authors: "<b>Seonghyun Park</b>, Shuan Chen, Jun Jin Choong, Noboru Kuno, Gyubok Lee, Kaushalya Madhawa, Keisuke Ozawa, Hikaru Shindo, Sungsoo Ahn"
     venue:
       - name: "ICLR 2027"
@@ -24,6 +26,8 @@ papers:
     selected: y
 
   - title: "A Systematic Evaluation of Co-folding Model Representations for Small-Molecule Learning"
+    cite_key: jang2026cofolding
+    booktitle: "Advances in Neural Information Processing Systems"
     authors: "Hyosoon Jang, Hyunjin Seo, Honghui Kim, <b>Seonghyun Park</b>, Taewon Kim, Yunhui Jang, Sungsoo Ahn"
     venue:
       - name: "NeurIPS 2026"
@@ -35,6 +39,8 @@ papers:
     selected: y
 
   - title: "INDIBATOR: Diverse and Fact-Grounded Individuality for Multi-Agent Debate in Molecular Discovery"
+    cite_key: jang2026indibator
+    booktitle: "ICML Workshop on AI for Science"
     authors: "Yunhui Jang, <b>Seonghyun Park</b>, Jaehyung Kim, Sungsoo Ahn"
     venue:
       - name: "ICML 2026 Workshop, AI4Science"
@@ -44,9 +50,11 @@ papers:
     arxiv: "https://arxiv.org/abs/2602.01815"
     code: "https://github.com/yunhuijang/INDIBATOR"
     thumbnail: "/assets/img/publications/_preprint_Indibator.png"
-    selected: y
+    selected: n
 
   - title: "Riemannian MeanFlow"
+    cite_key: woo2026riemannian
+    booktitle: "International Conference on Machine Learning"
     authors: "Dongyeop Woo, Marta Skreta, <b>Seonghyun Park</b>, Kirill Neklyudov, Sungsoo Ahn"
     venue:
       - name: "ICML 2026"
@@ -58,6 +66,8 @@ papers:
     selected: y
 
   - title: "Learning Collective Variables from BioEmu with Time-lagged Generation"
+    cite_key: park2026bioemu
+    booktitle: "International Conference on Learning Representations"
     authors: "<b>Seonghyun Park</b>, Kiyoung Seong, Soojung Yang, Rafael Gómez-Bombarelli, Sungsoo Ahn"
     venue:
       - name: "ICLR 2026"
@@ -72,6 +82,8 @@ papers:
     selected: y
 
   - title: "Transition path sampling with improved off-policy training of diffusion path samplers"
+    cite_key: seong2025transition
+    booktitle: "International Conference on Learning Representations"
     authors: "Kiyoung Seong, <b>Seonghyun Park</b>, Seonghwan Kim, Woo Youn Kim, Sungsoo Ahn"
     venue:
       - name: "ICLR 2025"
@@ -86,6 +98,8 @@ papers:
     selected: y
 
   - title: "Non-backtracking Graph Neural Networks"
+    cite_key: park2024nonbacktracking
+    journal: "Transactions on Machine Learning Research"
     authors: "<b>Seonghyun Park</b><sup>†</sup>, Narae Ryu<sup>†</sup>, Gahee Kim, Dongyeop Woo, Se-Young Yun<sup>‡</sup>, Sungsoo Ahn<sup>‡</sup>"
     venue:
       - name: "TMLR 2024"
@@ -97,9 +111,11 @@ papers:
     paper_pdf: "/assets/publications/24TMLR_NBA-GNN.pdf"
     arxiv: "https://arxiv.org/abs/2310.07430"
     code: "https://github.com/seonghyun26/nba-gnn"
-    selected: y
+    selected: n
 
   - title: "Diffusion Probabilistic Models for Structured Node Classification"
+    cite_key: jang2023diffusion
+    booktitle: "Advances in Neural Information Processing Systems"
     authors: "Hyosoon Jang, <b>Seonghyun Park</b>, Sangwoo Mo, Sungsoo Ahn"
     venue:
       - name: "NeurIPS 2023"

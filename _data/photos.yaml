@@ -1,224 +1,357 @@
 instagram: "https://www.instagram.com/yun._.pictures/"
 
+# Coordinates are EXIF GPS unless marked approximate (landmark or locality).
 photos:
 
-  - image: "/assets/img/camera/261213_bondi_icebergs.jpeg"
+  - image: "/assets/img/camera/261213_bondi_icebergs.webp"
+    lat: -33.89459
+    lon: 151.27412
+    settings: "35 mm · f/5 · 1/4000 s · ISO 640"
+    featured: true
     caption: "Waves at Bondi Icebergs"
     location: "Sydney, Australia"
     date: "2026-12"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/261211_sydney_harbour_bridge.jpeg"
+  - image: "/assets/img/camera/261211_sydney_harbour_bridge.webp"
+    lat: -33.86852
+    lon: 151.19503
+    settings: "35 mm · f/5 · 1/500 s · ISO 800"
     caption: "Sunset at the Sydney Harbour Bridge"
     location: "Sydney, Australia"
     date: "2026-12"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/261208_north_sydney_olympic_pool.jpeg"
+  - image: "/assets/img/camera/261208_north_sydney_olympic_pool.webp"
+    lat: -33.849
+    lon: 151.212
+    approximate: true
+    settings: "35 mm · f/7.1 · 1/2000 s · ISO 800"
     caption: "North Sydney Olympic Pool"
     location: "Sydney, Australia"
     date: "2026-12"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/261208_sydney_opera_house.jpeg"
+  - image: "/assets/img/camera/261208_sydney_opera_house.webp"
+    lat: -33.856
+    lon: 151.209
+    approximate: true
+    settings: "35 mm · f/7.1 · 1/2000 s · ISO 800"
     caption: "Crossing Sydney Harbour by ferry"
     location: "Sydney, Australia"
     date: "2026-12"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/260831_hakuba.jpeg"
+  - image: "/assets/img/camera/260831_hakuba.webp"
+    lat: 36.69
+    lon: 137.8
+    approximate: true
+    settings: "35 mm · f/6.4 · 1/1000 s · ISO 640"
     caption: "Happo-ike pond"
     location: "Chubusangaku National Park, Hakuba, Nagano, Japan"
     date: "2026-08"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/260830_togakushi.jpeg"
+  - image: "/assets/img/camera/260830_togakushi.webp"
+    lat: 36.76
+    lon: 138.07
+    approximate: true
+    settings: "35 mm · f/2.5 · 1/180 s · ISO 640"
     caption: "Japanese cedar"
     location: "Myoko-Togakushi renzan National Park, Nagano, Japan"
     date: "2026-08"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/260829_hanabi.jpeg"
+  - image: "/assets/img/camera/260829_hanabi.webp"
+    lat: 36.4
+    lon: 138.25
+    approximate: true
+    settings: "35 mm · f/11 · 1/4 s · ISO 12800"
     caption: "Hanabi"
     location: "Ueda, Nagano, Japan"
     date: "2026-08"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/260429_pieta.jpeg"
+  - image: "/assets/img/camera/260429_pieta.webp"
+    lat: 41.90588
+    lon: 12.45332
+    settings: "4.2 mm · f/1.6 · 1/50 s · ISO 200"
     caption: "Michelangelo's Pietà"
     location: "Vatican Museums, Vatican City"
     date: "2026-04"
-    camera: "iPhone12 Pro"
+    camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/260201_gaonasi.jpeg"
+  - image: "/assets/img/camera/260201_gaonasi.webp"
+    lat: 35.17
+    lon: 137.09
+    approximate: true
+    settings: "35 mm · f/2 · 1/500 s · ISO 10000"
     caption: "No face (Gaonasi)"
     location: "Ghibli Park, Expo 2005 Commemorative Park, Nagakute, Aichi, Japan"
     date: "2026-02"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/251013_fuji.jpeg"
+  - image: "/assets/img/camera/251013_fuji.webp"
+    lat: 35.5
+    lon: 138.81
+    approximate: true
+    settings: "35 mm · f/5.6 · 1/500 s · ISO 320"
+    featured: true
     caption: "Mount Fuji"
     location: "Arakurayama Sengen Park, Fujiyoshida, Yamanashi, Japan"
     date: "2025-10"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/250715_shannon.jpeg"
+  - image: "/assets/img/camera/250715_shannon.webp"
+    lat: 49.67
+    lon: -123.16
+    approximate: true
+    settings: "35 mm · f/3.2 · 1/170 s · ISO 320"
     caption: "Shannon Falls"
     location: "Shannon Falls, Britannia Beach, British Columbia, Canada"
     date: "2025-07"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/250715_joffre.jpeg"
+  - image: "/assets/img/camera/250715_joffre.webp"
+    lat: 50.36
+    lon: -122.49
+    approximate: true
+    settings: "35 mm · f/5.6 · 1/450 s · ISO 320"
     caption: "Joffre Lake"
     location: "Joffre Lakes Provincial Park, British Columbia, Canada"
     date: "2025-07"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/250606_nodeul.jpeg"
+  - image: "/assets/img/camera/250606_nodeul.webp"
+    lat: 37.52
+    lon: 126.96
+    approximate: true
+    settings: "35 mm · f/5.6 · 1/2000 s · ISO 320"
     caption: "Nodeul Island"
     location: "Nodeul Island, Seoul, South Korea"
     date: "2025-06"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/250304_penguin.jpeg"
+  - image: "/assets/img/camera/250304_penguin.webp"
+    lat: 43.77
+    lon: 142.48
+    approximate: true
+    settings: "35 mm · f/5.6 · 1/950 s · ISO 320"
     caption: "Penguins"
     location: "Asahiyama Zoo, Hokkaido, Japan"
     date: "2025-03"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/250304_tree.jpeg"
+  - image: "/assets/img/camera/250304_tree.webp"
+    lat: 43.5
+    lon: 142.47
+    approximate: true
+    settings: "35 mm · f/6.4 · 1/2000 s · ISO 160"
     caption: "Christmas Tree"
     location: "Biei, Hokkaido, Japan"
     date: "2025-03"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/241125_tokyo.jpeg"
+  - image: "/assets/img/camera/241125_tokyo.webp"
+    lat: 35.66
+    lon: 139.75
+    approximate: true
+    settings: "35 mm · f/2 · 1/60 s · ISO 3200"
     caption: "Tokyo Tower"
     location: "Shiba Park, Minato Tokyo, Japan"
     date: "2024-11"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/240810_smilesila.jpeg"
+  - image: "/assets/img/camera/240810_smilesila.webp"
+    lat: 35.83
+    lon: 129.23
+    approximate: true
+    settings: "35 mm · f/2.2 · 1/125 s · ISO 160"
     caption: "The Smile of Silla"
     location: "Gyeongju National Museum, Gyeongju-si, Gyeongsangbuk-do, Republic of Korea"
     date: "2024-08"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/240727_wind.jpeg"
+  - image: "/assets/img/camera/240727_wind.webp"
+    lat: 36.08
+    lon: 129.43
+    approximate: true
+    settings: "35 mm · f/5.6 · 1/1000 s · ISO 160"
     caption: "Breeze of Jukcheon Beach"
     location: "Jukcheon-ri, Heunghae-eup, Buk-gu, Pohang-si, Gyeongsangbuk-do, Republic of Korea"
     date: "2024-07"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/240301_ounzen.jpeg"
+  - image: "/assets/img/camera/240301_ounzen.webp"
+    lat: 32.74
+    lon: 130.26
+    approximate: true
+    settings: "35 mm · f/2.5 · 1/160 s · ISO 320"
     caption: "Unzen Hell"
     location: "Unzen-Amakusa National Park, Nagasaki, Japan"
     date: "2024-03"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/231215_neworleans.jpeg"
+  - image: "/assets/img/camera/231215_neworleans.webp"
+    lat: 29.94550
+    lon: -90.06927
+    settings: "6 mm · f/2 · 1/799 s · ISO 25"
     caption: "Pêche Seafood Grill"
     location: "New Orleans, Louisiana, United States"
     date: "2023-12"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/230721_waikiki.jpeg"
+  - image: "/assets/img/camera/230721_waikiki.webp"
+    lat: 21.27856
+    lon: -157.83458
+    settings: "6 mm · f/2 · 1/11905 s · ISO 32"
     caption: "Waikiki Beach"
     location: "Duke Paoa Kahanamoku Beach Park, Oʻahu, Honolulu, Hawaiʻi, United States"
     date: "2023-07"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/230717_waimea.jpeg"
+  - image: "/assets/img/camera/230717_waimea.webp"
+    lat: 22.07192
+    lon: -159.66182
+    settings: "6 mm · f/2 · 1/2083 s · ISO 25"
     caption: "Waimea Canyon State Park"
     location: "Kauaʻi, Princeville, Hawaiʻi, United States"
     date: "2023-07"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/230716_kauai.jpeg"
+  - image: "/assets/img/camera/230716_kauai.webp"
+    lat: 22.18517
+    lon: -159.66138
+    settings: "4.2 mm · f/1.6 · 1/1401 s · ISO 32"
     caption: "Kauai"
     location: "Kauai, Hawaii, United States"
     date: "2023-07"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/230716_dolphin.jpeg"
+  - image: "/assets/img/camera/230716_dolphin.webp"
+    lat: 22.02965
+    lon: -159.79248
+    settings: "6 mm · f/2 · 1/571 s · ISO 25"
     caption: "Dolphins"
     location: "Hawaii, United States, North Pacific Ocean"
     date: "2023-07"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220616_paris.jpeg"
+  - image: "/assets/img/camera/220616_paris.webp"
+    lat: 48.85477
+    lon: 2.29626
+    settings: "6 mm · f/2 · 1/1199 s · ISO 25"
+    featured: true
     caption: "Eiffel Tower"
     location: "Paris, Île-de-France, France"
     date: "2022-06"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220527_church.jpeg"
+  - image: "/assets/img/camera/220527_church.webp"
+    lat: 51.05192
+    lon: 13.74159
+    settings: "6 mm · f/2 · 1/50 s · ISO 125"
     caption: "Church of Our Lady"
     location: "Dresden, Saxony, Germany"
     date: "2022-05"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220525_brandenburger.jpeg"
+  - image: "/assets/img/camera/220525_brandenburger.webp"
+    lat: 52.51634
+    lon: 13.37856
+    settings: "6 mm · f/2 · 1/14 s · ISO 800"
     caption: "Brandenburger Tor"
     location: "Pariser Platz, Berlin, Germany"
     date: "2022-05"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220528_prague.jpeg"
+  - image: "/assets/img/camera/220528_prague.webp"
+    lat: 50.08732
+    lon: 14.42178
+    settings: "6 mm · f/2 · 1/100 s · ISO 100"
     caption: "Old Town Square"
     location: "Prague 1, Prague, Czechia"
     date: "2022-05"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220501_sagrada.jpeg"
+  - image: "/assets/img/camera/220501_sagrada.webp"
+    lat: 41.40357
+    lon: 2.17452
+    settings: "4.2 mm · f/1.6 · 1/121 s · ISO 80"
     caption: "Sagrada Familia"
     location: "Barcelona, Costa Barcelona, Spain"
     date: "2022-05"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220504_lyon.jpeg"
+  - image: "/assets/img/camera/220504_lyon.webp"
+    lat: 45.75712
+    lon: 4.84035
+    settings: "6 mm · f/2 · 1/2994 s · ISO 25"
     caption: "Hôtel-Dieu de Lyon"
     location: "Lyon, France"
     date: "2022-05"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220425_saojorge.jpeg"
+  - image: "/assets/img/camera/220425_saojorge.webp"
+    lat: 38.71222
+    lon: -9.13380
+    settings: "4.2 mm · f/1.6 · 1/25 s · ISO 500"
     caption: "Castle of São Jorge"
     location: "Garden of the Castle of São Jorge, Lisboa, Costa de Lisboa, Portugal"
     date: "2022-04"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220422_murren.jpeg"
+  - image: "/assets/img/camera/220422_murren.webp"
+    lat: 46.56
+    lon: 7.89
+    approximate: true
+    featured: true
     caption: "Log in Mürren"
     location: "Mürren, Canton of Bern, Switzerland"
     date: "2022-04"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220417_annecy.jpeg"
+  - image: "/assets/img/camera/220417_annecy.webp"
+    lat: 45.89699
+    lon: 6.13404
+    settings: "6 mm · f/2 · 1/2179 s · ISO 25"
     caption: "Annecy"
     location: "Esplanade Des Marquisats, Annecy, Auvergne-Rhône-Alpes, France"
     date: "2022-04"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220410_morlet.jpeg"
+  - image: "/assets/img/camera/220410_morlet.webp"
+    lat: 45.80320
+    lon: 4.93620
+    settings: "6 mm · f/2 · 1/1845 s · ISO 25"
     caption: "Plage du Morlet"
     location: "Grand Parc Miribel Jonage, Vaulx-en-Velin, Auvergne-Rhône-Alpes, France"
     date: "2022-04"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/220226_fourviere.jpeg"
+  - image: "/assets/img/camera/220226_fourviere.webp"
+    lat: 45.76231
+    lon: 4.82216
+    settings: "4.2 mm · f/1.6 · 1/49 s · ISO 250"
     caption: "Fourvière"
     location: "Basilica of Notre-Dame de Fourvière, Lyon, Auvergne-Rhône-Alpes, France"
     date: "2022-02"
     camera: "iPhone 12 Pro"
   
-  - image: "/assets/img/camera/220224_paris.jpeg"
+  - image: "/assets/img/camera/220224_paris.webp"
+    lat: 48.86054
+    lon: 2.35189
+    settings: "6 mm · f/2 · 1/484 s · ISO 25"
     caption: "Eiffel Tower"
     location: "Centre Georges-Pompidou, Île-de-France, France"
     date: "2022-02"
     camera: "iPhone 12 Pro"
 
-  - image: "/assets/img/camera/070709_canyon.jpeg"
+  - image: "/assets/img/camera/070709_canyon.webp"
+    lat: 38.62
+    lon: -109.59
+    approximate: true
+    settings: "135 mm · f/5.6 · 1/80 s · ISO 400"
     caption: "La Sal Mountains Viewpoint"
     location: "Arches National Park, Moab, Utah, United States"
     date: "2007-07"

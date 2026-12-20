@@ -69,177 +69,13 @@ title: Home
     <div class="tab-pane active" id="papers-selected">
       {% assign selected_papers = site.data.publications.papers | where: "selected", "y" %}
       {% for paper in selected_papers %}
-        <div class="paper">
-          <div class="row">
-            {% if paper.thumbnail %}
-            <div class="four columns">
-              <div class="paper-image-container">
-                {% if paper.paper_pdf %}
-                  <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">
-                    <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                  </a>
-                {% elsif paper.page %}
-                  <a href="{{ paper.page }}" target="_blank">
-                    <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                  </a>
-                {% else %}
-                  <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                {% endif %}
-              </div>
-            </div>
-            <div class="{% if paper.thumbnail %}eight{% else %}twelve{% endif %} columns">
-            {% else %}
-            <div class="twelve columns">
-            {% endif %}
-              <p class="title">
-                {% if paper.paper_pdf %}
-                  <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank"><b>{{ paper.title }}</b></a>
-                {% elsif paper.page %}
-                  <a href="{{ paper.page }}" target="_blank"><b>{{ paper.title }}</b></a>
-                {% else %}
-                  <b>{{ paper.title }}</b>
-                {% endif %}
-              </p>
-              {% assign author_text = paper.authors %}
-              {% for author in site.data.authors.authors %}
-                {% if author.homepage and author.homepage != "" %}
-                  {% assign author_link = '<a href="' | append: author.homepage | append: '" target="_blank" class="author-link">' | append: author.name | append: '</a>' %}
-                  {% assign author_text = author_text | replace: author.name, author_link %}
-                {% endif %}
-              {% endfor %}
-              <p class="authors">{{ author_text }}</p>
-              <p class="venue"><i>
-                {%- for v in paper.venue -%}
-                  {%- if v.url -%}<a href="{{ v.url }}" target="_blank" class="venue-link">{{ v.name }}</a>{%- else -%}{{ v.name }}{%- endif -%}
-                  {%- if v.note %} ({{ v.note }}){% endif -%}
-                  {%- unless forloop.last -%}<br>{%- endunless -%}
-                {%- endfor -%}
-              </i></p>
-              <div class="paper-buttons">
-                {% if paper.page %}
-                  <a class="button" href="{{ paper.page }}" target="_blank"><i class="fa fa-flask" aria-hidden="true"></i> Project page</a>
-                {% endif %}
-
-                {% if paper.paper_pdf %}
-                  <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">{% include icon-paper.svg %} Paper</a>
-                {% endif %}
-
-                {% if paper.arxiv %}
-                  <a class="button" href="{{ paper.arxiv }}" target="_blank"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
-                {% endif %}
-
-                {% if paper.slides %}
-                  <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i> Slides</a>
-                {% endif %}
-
-                {% if paper.poster %}
-                  <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank"><i class="fa fa-picture-o" aria-hidden="true"></i> Poster</a>
-                {% endif %}
-
-                {% if paper.video %}
-                  <a class="button" href="{{ paper.video }}" target="_blank"><i class="fa fa-video-camera" aria-hidden="true"></i> Video</a>
-                {% endif %}
-
-                {% if paper.code %}
-                  <a class="button" href="{{ paper.code }}" target="_blank"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
-                {% endif %}
-
-                {% if paper.data %}
-                  <a class="button" href="{{ paper.data }}" target="_blank"><i class="fa fa-database" aria-hidden="true"></i> Data</a>
-                {% endif %}
-
-              </div>
-            </div>
-          </div>
-        </div>
+        {% include paper.html %}
       {% endfor %}
     </div>
 
     <div class="tab-pane" id="papers-all">
       {% for paper in site.data.publications.papers %}
-        <div class="paper">
-          <div class="row">
-            {% if paper.thumbnail %}
-            <div class="four columns">
-              <div class="paper-image-container">
-                {% if paper.paper_pdf %}
-                  <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">
-                    <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                  </a>
-                {% elsif paper.page %}
-                  <a href="{{ paper.page }}" target="_blank">
-                    <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                  </a>
-                {% else %}
-                  <img src="{{ paper.thumbnail | prepend: site.baseurl }}" class="u-max-full-width" alt="{{ paper.title | escape }}" loading="lazy" />
-                {% endif %}
-              </div>
-            </div>
-            <div class="{% if paper.thumbnail %}eight{% else %}twelve{% endif %} columns">
-            {% else %}
-            <div class="twelve columns">
-            {% endif %}
-              <p class="title">
-                {% if paper.paper_pdf %}
-                  <a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank"><b>{{ paper.title }}</b></a>
-                {% elsif paper.page %}
-                  <a href="{{ paper.page }}" target="_blank"><b>{{ paper.title }}</b></a>
-                {% else %}
-                  <b>{{ paper.title }}</b>
-                {% endif %}
-              </p>
-              {% assign author_text = paper.authors %}
-              {% for author in site.data.authors.authors %}
-                {% if author.homepage and author.homepage != "" %}
-                  {% assign author_link = '<a href="' | append: author.homepage | append: '" target="_blank" class="author-link">' | append: author.name | append: '</a>' %}
-                  {% assign author_text = author_text | replace: author.name, author_link %}
-                {% endif %}
-              {% endfor %}
-              <p class="authors">{{ author_text }}</p>
-              <p class="venue"><i>
-                {%- for v in paper.venue -%}
-                  {%- if v.url -%}<a href="{{ v.url }}" target="_blank" class="venue-link">{{ v.name }}</a>{%- else -%}{{ v.name }}{%- endif -%}
-                  {%- if v.note %} ({{ v.note }}){% endif -%}
-                  {%- unless forloop.last -%}<br>{%- endunless -%}
-                {%- endfor -%}
-              </i></p>
-              <div class="paper-buttons">
-                {% if paper.page %}
-                  <a class="button" href="{{ paper.page }}" target="_blank"><i class="fa fa-flask" aria-hidden="true"></i> Project page</a>
-                {% endif %}
-
-                {% if paper.paper_pdf %}
-                  <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">{% include icon-paper.svg %} Paper</a>
-                {% endif %}
-
-                {% if paper.arxiv %}
-                  <a class="button" href="{{ paper.arxiv }}" target="_blank"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
-                {% endif %}
-
-                {% if paper.slides %}
-                  <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i> Slides</a>
-                {% endif %}
-
-                {% if paper.poster %}
-                  <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank"><i class="fa fa-picture-o" aria-hidden="true"></i> Poster</a>
-                {% endif %}
-
-                {% if paper.video %}
-                  <a class="button" href="{{ paper.video }}" target="_blank"><i class="fa fa-video-camera" aria-hidden="true"></i> Video</a>
-                {% endif %}
-
-                {% if paper.code %}
-                  <a class="button" href="{{ paper.code }}" target="_blank"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
-                {% endif %}
-
-                {% if paper.data %}
-                  <a class="button" href="{{ paper.data }}" target="_blank"><i class="fa fa-database" aria-hidden="true"></i> Data</a>
-                {% endif %}
-
-              </div>
-            </div>
-          </div>
-        </div>
+        {% include paper.html %}
       {% endfor %}
     </div>
   </div>
@@ -398,10 +234,8 @@ title: Home
 
 <!-- ========== HOBBIES ========== -->
 <div class="docs-section" id="hobbies">
-   <!-- 🎶📷☕ -->
-  <h4 id="hobbies-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="hobbies-content" style="cursor: pointer;">Hobbies</h4>
-  <p id="hobbies-hint" style="margin-top: -5px; color: rgba(0,0,0,0.4);">&uarr; Click!</p>
-  <div id="hobbies-content" style="display: none;">
+  <h4>Hobbies</h4>
+  <div id="hobbies-content">
     <p style="margin-bottom: 10px;">I love music, coffee, and traveling!</p>
 
     <ul class="tab-nav">
@@ -414,47 +248,63 @@ title: Home
         {% if site.data.photos.instagram %}
           <p class="photos-instagram">More Photos here! <a class="photos-instagram-link" href="{{ site.data.photos.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></p>
         {% endif %}
-        <!-- <p style="margin-bottom: 10px;">Taken by FUJIFILM X-T30 II and iPhone 12 Pro</p> -->
         {% if site.data.photos.photos.size > 0 %}
-          {% assign photo_batch = 12 %}<!-- Four rows of three photos -->
-          <div class="photo-gallery" id="photo-gallery">
-            {%- comment -%}
-              Liquid's sort is not stable, so photos sharing a year-month came out
-              in a different order from one build to the next. Sort a composite key
-              instead - the date, then the entry's position in photos.yaml counted
-              from the end - and reverse the whole thing. The reverse is what puts
-              the newest date first; because the position was counted backwards, the
-              same reverse turns a tie back into file order, so an entry further down
-              photos.yaml appears later in the gallery.
-
-              10000 is added to both numbers only to pad them to a fixed width. The
-              key is compared as a string, so without it "9" would sort after "10".
-            {%- endcomment -%}
-            {% assign photo_keys = "" %}
-            {% for photo in site.data.photos.photos %}
-              {% assign from_end = forloop.length | minus: forloop.index0 | plus: 10000 %}
-              {% assign position = forloop.index0 | plus: 10000 %}
-              {% assign photo_keys = photo_keys | append: photo.date | append: "|" | append: from_end | append: "|" | append: position | append: "," %}
-            {% endfor %}
-            {% assign sorted_keys = photo_keys | split: "," | sort | reverse %}
-            {% for key in sorted_keys %}
-              {% assign photo_index = key | split: "|" | last | minus: 10000 %}
-              {% assign photo = site.data.photos.photos[photo_index] %}
-              <button type="button" class="photo-item"{% if forloop.index > photo_batch %} hidden{% endif %} aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Open photo: {{ photo.caption | default: photo.location | default: 'Photo' | escape }}" data-photo-index="{{ forloop.index0 }}" {% if photo.camera %}data-camera="{{ photo.camera | escape }}"{% endif %} {% if photo.date %}data-date="{{ photo.date | escape }}"{% endif %}>
-                <img src="{{ photo.image | prepend: site.baseurl }}" alt="{{ photo.caption | escape }}" loading="lazy" />
-                {% if photo.caption or photo.location %}
-                  <span class="photo-overlay">
-                    {% if photo.caption %}<span class="photo-caption">{{ photo.caption }}</span>{% endif %}
-                    {% if photo.location %}<span class="photo-location"><i class="fa fa-map-marker"></i> {{ photo.location }}</span>{% endif %}
-                  </span>
-                {% endif %}
-              </button>
-            {% endfor %}
+          <div class="strip-fold">
+            <div class="photo-strip" role="region" aria-label="Photography carousel">
+              <button class="strip-arrow strip-prev" type="button" aria-label="Previous photos" aria-controls="photo-track"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+              <div id="photo-track"></div>
+              <button class="strip-arrow strip-next" type="button" aria-label="Next photos" aria-controls="photo-track"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
           </div>
+          <div class="photo-map-wrap">
+            <div class="photo-map" id="photo-map" role="region" aria-label="Photo locations"
+                 data-world="{{ '/assets/img/photo-world.svg' | relative_url }}"
+                 data-lib="{{ '/libs/external/leaflet/' | relative_url }}"></div>
+          </div>
+          <button class="photos-more" id="photos-toggle" type="button" aria-controls="photo-archive" aria-expanded="false">All photos ({{ site.data.photos.photos.size }})</button>
+          <div id="photo-archive" inert>
+            <div class="photo-archive-content">
+              {% assign photo_batch = 12 %}<!-- Four rows of three photos -->
+              <div class="photo-gallery" id="photo-gallery" data-batch="{{ photo_batch }}">
+                {%- comment -%}
+                  Liquid's sort is not stable, so photos sharing a year-month came out
+                  in a different order from one build to the next. Sort a composite key
+                  instead - the date, then the entry's position in photos.yaml counted
+                  from the end - and reverse the whole thing. The reverse is what puts
+                  the newest date first; because the position was counted backwards, the
+                  same reverse turns a tie back into file order, so an entry further down
+                  photos.yaml appears later in the gallery.
 
-          {% if sorted_keys.size > photo_batch %}
-            <button type="button" class="photos-more" aria-controls="photo-gallery" data-batch="{{ photo_batch }}">and more...</button>
-          {% endif %}
+                  10000 is added to both numbers only to pad them to a fixed width. The
+                  key is compared as a string, so without it "9" would sort after "10".
+                {%- endcomment -%}
+                {% assign photo_keys = "" %}
+                {% for photo in site.data.photos.photos %}
+                  {% assign from_end = forloop.length | minus: forloop.index0 | plus: 10000 %}
+                  {% assign position = forloop.index0 | plus: 10000 %}
+                  {% assign photo_keys = photo_keys | append: photo.date | append: "|" | append: from_end | append: "|" | append: position | append: "," %}
+                {% endfor %}
+                {% assign sorted_keys = photo_keys | split: "," | sort | reverse %}
+                {% for key in sorted_keys %}
+                  {% assign photo_index = key | split: "|" | last | minus: 10000 %}
+                  {% assign photo = site.data.photos.photos[photo_index] %}
+                  <button type="button" class="photo-item" {% if photo.featured %}data-featured{% endif %}{% if forloop.index > photo_batch %} hidden{% endif %}
+                    {% if photo.lat and photo.lon %}data-lat="{{ photo.lat }}" data-lon="{{ photo.lon }}"{% endif %}{% if photo.approximate %} data-approximate{% endif %}
+                    {% if photo.settings %}data-settings="{{ photo.settings | escape }}"{% endif %} aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Open photo: {{ photo.caption | default: photo.location | default: 'Photo' | escape }}" {% if photo.camera %}data-camera="{{ photo.camera | escape }}"{% endif %} {% if photo.date %}data-date="{{ photo.date | escape }}"{% endif %}>
+                    <img src="{{ photo.image | prepend: site.baseurl }}" alt="{{ photo.caption | escape }}" loading="lazy" />
+                    {% if photo.caption or photo.location %}
+                      <span class="photo-overlay">
+                        {% if photo.caption %}<span class="photo-caption">{{ photo.caption }}</span>{% endif %}
+                        {% if photo.location %}<span class="photo-location"><i class="fa fa-map-marker"></i> {{ photo.location }}</span>{% endif %}
+                      </span>
+                    {% endif %}
+                  </button>
+                {% endfor %}
+              </div>
+
+              <button type="button" class="photos-more" aria-controls="photo-gallery"{% if sorted_keys.size <= photo_batch %} hidden{% endif %}>load more</button>
+            </div>
+          </div>
 
           <!-- Lightbox -->
           <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo viewer">
@@ -470,10 +320,13 @@ title: Home
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
               <div class="photo-lightbox-info">
                 <span class="photo-lightbox-caption"></span>
-                <span class="photo-lightbox-location"></span>
                 <div class="photo-lightbox-meta">
-                  <span class="photo-lightbox-date"></span>
-                  <span class="photo-lightbox-camera"></span>
+                  <span class="photo-lightbox-date"><i class="fa fa-calendar" aria-hidden="true"></i> <span></span></span>
+                  <span class="photo-lightbox-location"><i class="fa fa-map-marker" aria-hidden="true"></i> <span></span></span>
+                </div>
+                <div class="photo-lightbox-meta">
+                  <span class="photo-lightbox-camera"><i class="fa fa-camera" aria-hidden="true"></i> <span></span></span>
+                  <span class="photo-lightbox-settings"><i class="fa fa-cog" aria-hidden="true"></i> <span></span></span>
                 </div>
               </div>
             </div>
@@ -484,37 +337,49 @@ title: Home
       </div>
 
       <div class="tab-pane" id="hobbies-music">
-        <div class="hobby-grid">
-        {% for hobby in site.data.hobbies.hobbies %}
-          <div class="hobby-item">
-            {% if hobby.youtube %}
-              {% assign yt_url = hobby.youtube %}
-              {% if yt_url contains "youtu.be/" %}
-                {% assign yt_id = yt_url | split: "youtu.be/" | last | split: "?" | first %}
-              {% elsif yt_url contains "watch?v=" %}
-                {% assign yt_id = yt_url | split: "watch?v=" | last | split: "&" | first %}
-              {% elsif yt_url contains "/embed/" %}
-                {% assign yt_id = yt_url | split: "/embed/" | last | split: "?" | first %}
-              {% else %}
-                {% assign yt_id = yt_url %}
-              {% endif %}
-              <iframe width="500" height="281" loading="lazy" data-src="https://www.youtube.com/embed/{{ yt_id }}"
-                      title="{{ hobby.title | escape }}"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allow="encrypted-media; picture-in-picture; fullscreen"
-                      frameborder="0"></iframe>
-            {% elsif hobby.image %}
-              <img src="{{ hobby.image | prepend: site.baseurl }}" alt="{{ hobby.title }}" />
-            {% elsif hobby.emoji %}
-              <div class="hobby-emoji" role="img" aria-label="{{ hobby.title | escape }}">{{ hobby.emoji }}</div>
-            {% endif %}
-            <div class="hobby-info">
-              <p class="title"><b>{{ hobby.title }}</b></p>
-              {% if hobby.description %}<p>{{ hobby.description }}</p>{% endif %}
-            </div>
-          </div>
-        {% endfor %}
+        <div class="music-filters" role="group" aria-label="Filter by instrument">
+          <button type="button" data-instrument="all" aria-pressed="true">ALL</button>
+          {% for instrument in site.data.instruments %}
+            <button type="button" data-instrument="{{ instrument.id }}" aria-pressed="false" title="{{ instrument.name | escape }}">
+              <img src="{{ '/assets/img/instruments/' | append: instrument.image | relative_url }}" alt="" loading="lazy" width="100" height="100">
+              {{ instrument.id | capitalize }}
+            </button>
+          {% endfor %}
         </div>
+        <div class="music-strip" role="region" aria-label="Music performances">
+          <button type="button" class="strip-arrow strip-prev" aria-label="Previous video" aria-controls="music-track"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+          <div class="music-window">
+            <div id="music-track" aria-live="polite"></div>
+          </div>
+          <button type="button" class="strip-arrow strip-next" aria-label="Next video" aria-controls="music-track"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        {% for hobby in site.data.hobbies.hobbies %}
+          {% if hobby.youtube %}
+            <template data-instrument="{{ hobby.instrument }}">
+              <div class="hobby-item">
+                {% assign yt_url = hobby.youtube %}
+                {% if yt_url contains "youtu.be/" %}
+                  {% assign yt_id = yt_url | split: "youtu.be/" | last | split: "?" | first %}
+                {% elsif yt_url contains "watch?v=" %}
+                  {% assign yt_id = yt_url | split: "watch?v=" | last | split: "&" | first %}
+                {% elsif yt_url contains "/embed/" %}
+                  {% assign yt_id = yt_url | split: "/embed/" | last | split: "?" | first %}
+                {% else %}
+                  {% assign yt_id = yt_url %}
+                {% endif %}
+                <iframe width="500" height="281" loading="lazy" src="https://www.youtube.com/embed/{{ yt_id }}"
+                        title="{{ hobby.title | escape }}"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="encrypted-media; picture-in-picture; fullscreen"
+                        frameborder="0"></iframe>
+                <div class="hobby-info">
+                  <p class="title"><b>{{ hobby.title }}</b></p>
+                  {% if hobby.description %}<p>{{ hobby.description }}</p>{% endif %}
+                </div>
+              </div>
+            </template>
+          {% endif %}
+        {% endfor %}
       </div>
     </div>
 
@@ -533,7 +398,16 @@ title: Home
     <a href="https://www.cyhuh.com/">
     ChaeYoung Huh
     </a> for the profile photo transitions!
-  <br/>
+    <details class="instrument-credits">
+      <summary>Instrument photo credits</summary>
+      Images from Wikimedia Commons, resized and converted to WebP. Each image retains the license shown.
+      <ul>
+        {% for instrument in site.data.instruments %}
+          <li><a href="{{ instrument.source }}">{{ instrument.name }}</a> by {{ instrument.author }}
+            (<a href="{{ instrument.license_url }}">{{ instrument.license }}</a>)</li>
+        {% endfor %}
+      </ul>
+    </details>
     Feel free to use from my version of the template on <a href="https://github.com/seonghyun26/hyun"><i class="fa fa-github" aria-hidden="true"></i>Github</a>.
     If you end up using it, just drop me an <a href="mailto:hyun26@kaist.ac.kr">email</a>, happy to see people using it! 😆
 </div>

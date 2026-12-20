@@ -29,6 +29,7 @@ html {
 }
 
 :root {
+  --page-background: #fff;
   /* Four text sizes for everything below the headings: running text, the
      supporting lines under it (authors, venues, roles), captions and controls,
      and the metadata at the bottom (dates, years, separators). */
@@ -78,7 +79,7 @@ html {
 
 /* Skeleton sets the body to 1.5em of the root, 16.8px here. */
 body {
-  background-color: #f7f8fa;
+  background-color: var(--page-background);
   font-size: var(--fs-body);
 }
 
@@ -130,10 +131,6 @@ h4 {
 }
 
 .paper .title a {
-  color: var(--accent-strong);
-}
-
-#hobbies-toggle {
   color: var(--accent-strong);
 }
 
@@ -346,7 +343,7 @@ h4 {
     display: block;
     width: 100%;
     height: 6.5rem;
-    background: #f7f8fa;
+    background: #fff;
     z-index: 99;
     border-top: 1px solid #e6e8ec;
     border-bottom: 1px solid #e6e8ec;
@@ -856,66 +853,100 @@ h4 {
   }
 }
 
-/* ================ Hobby styling ================ */
-/*
- * One column on phones, two from 750px up. Each item stacks in reading order:
- * embed, then title, then description. Mobile-first, so the single column is
- * the default and the media query only widens it - the reverse needs a second
- * query to undo itself.
- */
-.hobby-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px 20px;
-}
-
-.hobby-item {
+/* ================ Music ================ */
+.music-filters {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 26px);
+  margin: 0 0 2.4rem;
 }
 
-/*
- * The embed is sized by its column, not by the width/height attributes on the
- * iframe - those stay only as a fallback for before the CSS applies. Images
- * keep their own aspect ratio rather than being forced into the video format.
- */
-.hobby-item iframe {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  display: block;
-  border: 0;
-}
-
-.hobby-item img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.hobby-emoji {
+.music-filters button {
   display: grid;
   place-items: center;
+  gap: 8px;
+  width: min(18%, 114px);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(12px, 2vw, 14px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: color .15s ease;
+}
+
+.music-filters button[data-instrument="all"] {
+  width: min(12%, 66px);
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 600;
+}
+
+.music-filters img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  font-size: clamp(4rem, 10vw, 7rem);
-  line-height: 1;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: rotate(var(--angle, 0deg));
 }
 
-.hobby-info {
-  margin-top: 8px;
+.music-filters [data-instrument="bass"] { --angle: 39deg; }
+.music-filters [data-instrument="guitar"] { --angle: -36deg; }
+.music-filters [data-instrument="violin"] { --angle: 30deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .music-filters img { transition: transform .22s ease; }
+  .music-filters button:is(:hover, :focus-visible, [aria-pressed="true"]) img {
+    transform: translateY(-3px) rotate(var(--angle, 0deg)) scale(1.07);
+  }
 }
 
-.hobby-info p {
-  margin-bottom: 2px;
+.instrument-credits { margin: .7rem 0; font-size: var(--fs-sub); }
+.instrument-credits summary { cursor: pointer; color: var(--accent); }
+.instrument-credits ul { margin: .5rem 0; }
+.instrument-credits li { margin-bottom: .25rem; }
+
+.music-filters button:hover { color: var(--accent); }
+.music-filters button[aria-pressed="true"] { color: var(--accent-strong); }
+.music-filters button:focus-visible,
+.strip-arrow:focus-visible { outline: 2px solid var(--accent-strong); }
+
+.music-window {
+  overflow: hidden;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+#music-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 20px;
 }
 
 @media (min-width: 750px) {
-  .hobby-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  #music-track { grid-auto-columns: calc(50% - 10px); }
 }
+
+.hobby-item { min-width: 0; }
+.hobby-item iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #111;
+}
+
+.hobby-info { margin-top: 8px; }
+.hobby-info p { margin-bottom: 2px; }
+.hobby-info p:not(.title) { font-size: var(--fs-sub); }
+.music-strip .strip-arrow:disabled { visibility: hidden; }
 
 /*  ================ Photo Gallery styling  ================ */
 .photos-instagram {
@@ -942,10 +973,183 @@ h4 {
   vertical-align: -0.08em;
 }
 
+#hobbies-content {
+  --gallery-gap: 4px;
+  --arrow-size: 36px;
+  --arrow-gap: 10px;
+  --map-padding: clamp(8px, 1.4vw, 16px);
+}
+
+.strip-fold,
+#photo-archive {
+  display: grid;
+  /* Clip from the bottom while the strip stays full-size at the top. */
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  overflow: clip;
+  transition: grid-template-rows .4s ease-in-out;
+}
+
+.archive-open .strip-fold,
+#photo-archive {
+  grid-template-rows: minmax(0, 0fr);
+}
+
+/* Keep the photos visible until the bottom edge finishes wiping up. */
+#photo-archive {
+  visibility: hidden;
+  transition: grid-template-rows .7s ease-in-out, visibility 0s .7s;
+}
+
+.archive-open #photo-archive {
+  grid-template-rows: minmax(0, 1fr);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-fold, #photo-archive { transition: none; }
+}
+
+.photo-strip,
+.music-strip {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--arrow-gap);
+}
+
+#photo-track {
+  --visible: 4;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + 4px) / var(--visible) - 4px);
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+/* Snap touch gestures, but let button animations interpolate between frames. */
+#photo-track.is-sliding { scroll-snap-type: none; }
+
+#photo-track::-webkit-scrollbar {
+  display: none;
+}
+
+#photo-track .photo-item {
+  scroll-snap-align: start;
+  outline-offset: -3px;
+}
+
+.strip-arrow {
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 21px;
+  line-height: var(--arrow-size);
+  z-index: 2;
+}
+
+.strip-arrow:hover { color: var(--accent-strong); }
+
+@media (max-width: 549px) {
+  #photo-track { --visible: 2; }
+  #hobbies-content { --gallery-gap: 3px; --arrow-size: 30px; --arrow-gap: 6px; }
+  .strip-arrow { font-size: 19px; }
+}
+
+.photo-map-wrap {
+  container-type: inline-size;
+  padding-block: var(--map-padding);
+  background: var(--page-background);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+@media (min-width: 750px) {
+  .photo-map-wrap { top: 6.5rem; }
+}
+
+#photo-map {
+  margin-inline: calc((var(--arrow-size) + var(--arrow-gap) + var(--map-padding)) / 2);
+  /* Match a 3:4 tile in the three-column archive, leaving room to scroll. */
+  height: calc((100cqw - 2 * var(--gallery-gap)) / 3 * 4 / 3);
+  max-height: max(150px, 100dvh - 220px);
+  background: #f0f0f0;
+  border-radius: 6px;
+  isolation: isolate;
+}
+
+#photo-map .leaflet-tile-pane,
+#photo-map .leaflet-overlay-pane,
+#photo-map .leaflet-control {
+  filter: grayscale(1);
+}
+
+#photo-map .map-reset {
+  display: block;
+  color: #222;
+  background: white;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: 18px;
+  line-height: 30px;
+}
+
+#photo-map .photo-pin,
+#photo-map .photo-cluster {
+  background: #707070;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #00000035;
+  box-sizing: border-box;
+  color: white;
+  font: 600 13px/28px sans-serif;
+  text-align: center;
+}
+
+#photo-map .photo-pin.approximate {
+  background: #fff;
+  border: 3px solid #707070;
+}
+
+#photo-map .leaflet-control-attribution {
+  font-size: 10px;
+}
+
+html[data-theme="dark"] #photo-map {
+  background: #232323;
+}
+
+html[data-theme="dark"] .photo-land {
+  opacity: .32;
+}
+
+#photo-map .leaflet-marker-icon.is-highlighted {
+  background: var(--accent-strong);
+  border-color: white;
+  box-shadow: 0 0 0 7px var(--accent-wash), 0 2px 9px #00000035;
+  z-index: 1000 !important; /* Place above Leaflet's inline marker order. */
+}
+
+.photos-more[hidden] { display: none; }
+
 .photo-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
+  gap: var(--gallery-gap);
 }
 
 .photo-item[hidden] {
@@ -965,8 +1169,18 @@ h4 {
   letter-spacing: normal;
 }
 
-.photos-more:hover,
-.photos-more:focus-visible {
+#photos-toggle {
+  transition: color .15s ease;
+}
+
+#photos-toggle:hover,
+#photos-toggle:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#photo-archive .photos-more:hover,
+#photo-archive .photos-more:focus-visible {
   color: rgba(0, 0, 0, 0.45);
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -1087,14 +1301,15 @@ h4 {
 }
 
 .photo-lightbox-content img {
-  max-width: 90vw;
-  max-height: 78vh;
+  max-width: calc(100vw - 148px);
+  max-height: min(78vh, 100dvh - 155px);
   object-fit: contain;
   border-radius: 6px;
   box-shadow: 0 8px 40px rgba(0,0,0,0.4);
 }
 
 .photo-lightbox-info {
+  max-width: 94vw;
   margin-top: 12px;
   text-align: center;
   display: flex;
@@ -1108,34 +1323,32 @@ h4 {
   font-weight: 600;
 }
 
-.photo-lightbox-location {
-  color: rgba(255,255,255,0.7);
-  font-size: 1.2rem;
-}
-
 .photo-lightbox-meta {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
   justify-content: center;
+  color: rgba(255,255,255,.78);
+  font-size: 1.2rem;
+  white-space: nowrap;
 }
 
-.photo-lightbox-date {
-  color: rgba(255,255,255,0.55);
+.photo-lightbox-meta:last-child {
   font-size: 1.1rem;
+  color: rgba(255,255,255,.65);
 }
 
-.photo-lightbox-date .fa {
-  margin-right: 3px;
+.photo-lightbox-meta .fa { margin-right: 2px; }
+
+.photo-lightbox-meta > span {
+  flex-shrink: 0;
 }
 
-.photo-lightbox-camera {
-  color: rgba(255,255,255,0.55);
-  font-size: 1.1rem;
-}
-
-.photo-lightbox-camera .fa {
-  margin-right: 3px;
+.photo-lightbox-meta .photo-lightbox-location,
+.photo-lightbox-meta .photo-lightbox-settings {
+  flex-shrink: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .photo-lightbox-close,
@@ -1185,11 +1398,6 @@ h4 {
 }
 
 @media (max-width: 549px) {
-  .photo-gallery {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-  }
-
   .photo-overlay {
     display: none;
   }
@@ -1215,25 +1423,18 @@ h4 {
   }
 
   .photo-lightbox-content img {
-    max-width: 95vw;
-    max-height: 70vh;
+    max-width: calc(100vw - 96px);
+    max-height: min(70vh, 100dvh - 155px);
   }
 
   .photo-lightbox-caption {
     font-size: 1.2rem;
   }
 
-  .photo-lightbox-location {
-    font-size: 1rem;
-  }
-
-  .photo-lightbox-meta {
+  .photo-lightbox-meta,
+  .photo-lightbox-meta:last-child {
     gap: 8px;
-  }
-
-  .photo-lightbox-date,
-  .photo-lightbox-camera {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 }
 
@@ -2017,22 +2218,6 @@ body.has-overlay {
   display: block;
 }
 
-/*  ================ Hobbies heading  ================ */
-/*
- * The hint under the heading keeps its line after it fades out, so that the
- * section does not jump when it opens - which leaves the heading and the first
- * line of the section three margins apart. Halve the two margins that are ours
- * to give; the reserved line stays.
- */
-#hobbies-toggle {
-  margin-bottom: 12px; /* was 22.4px */
-}
-
-#hobbies-hint {
-  font-size: var(--fs-sub);
-  margin-bottom: 4px; /* was 28px */
-}
-
 /* SPML lab logo (inline in bio) */
 .spml-logo {
   height: 0.96em;
@@ -2063,6 +2248,34 @@ body.has-overlay {
 .spml-logo-link:hover,
 .spml-logo-link:focus-visible {
   opacity: 0.65;
+}
+
+button.copy-email {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  white-space: normal;
+}
+
+button.copy-email:hover,
+button.copy-email:focus-visible { color: var(--accent-strong); }
+
+.copy-email [role="status"]:not(:empty) {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  background: #233247;
+  border-radius: 4px;
+  color: white;
+  font-size: 1.2rem;
 }
 
 /* Shrink the [at] / [dot] separators in the obfuscated email */
@@ -2214,14 +2427,14 @@ html.theme-transitioning *::after {
     filter 0.4s ease !important;
 }
 
-/* Match the soft off-white page ground so active tabs and timeline rings blend in. */
+/* Match the page background so active tabs and timeline rings blend in. */
 ul.tab-nav li .active.button {
-  border-bottom-color: #f7f8fa;
+  border-bottom-color: #fff;
 }
 
 .docs-section .timeline .direction-l .flag:before,
 .docs-section .timeline .direction-r .flag:before {
-  background: #f7f8fa;
+  background: #fff;
 }
 
 .side-project-card {
@@ -2230,6 +2443,7 @@ ul.tab-nav li .active.button {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --page-background: #0f1421;
   --accent: #95a7ff;
   --accent-strong: #7b90ff;
   --icon-idle: #76829b;
@@ -2240,7 +2454,6 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] body {
-  background-color: #0f1421;
   color: #e5e9f4;
 }
 
@@ -2434,10 +2647,6 @@ html[data-theme="dark"] #floating-toc a::before {
 
 html[data-theme="dark"] #floating-toc:is(:hover, :has(:focus-visible)) a {
   color: #a6b2cc;
-}
-
-html[data-theme="dark"] #hobbies-hint {
-  color: rgba(229, 233, 244, 0.48) !important;
 }
 
 /* ================ Winter easter egg (snow + corner crystals) ================ */
