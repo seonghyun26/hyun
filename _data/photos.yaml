@@ -13,25 +13,6 @@ photos:
     date: "2026-12"
     camera: "FUJIFILM X-T30 II"
 
-  - image: "/assets/img/camera/261211_sydney_harbour_bridge.webp"
-    lat: -33.86852
-    lon: 151.19503
-    settings: "35 mm · f/5 · 1/500 s · ISO 800"
-    caption: "Sunset at the Sydney Harbour Bridge"
-    location: "Sydney, Australia"
-    date: "2026-12"
-    camera: "FUJIFILM X-T30 II"
-
-  - image: "/assets/img/camera/261208_north_sydney_olympic_pool.webp"
-    lat: -33.849
-    lon: 151.212
-    approximate: true
-    settings: "35 mm · f/7.1 · 1/2000 s · ISO 800"
-    caption: "North Sydney Olympic Pool"
-    location: "Sydney, Australia"
-    date: "2026-12"
-    camera: "FUJIFILM X-T30 II"
-
   - image: "/assets/img/camera/261208_sydney_opera_house.webp"
     lat: -33.856
     lon: 151.209
