@@ -948,6 +948,34 @@ h4 {
   gap: 4px;
 }
 
+.photo-item[hidden] {
+  display: none;
+}
+
+.photos-more {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.photos-more:hover,
+.photos-more:focus-visible {
+  color: rgba(0, 0, 0, 0.45);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.photos-more:focus-visible {
+  outline: 2px solid currentColor;
+}
+
 .photo-item {
   display: block;
   width: 100%;
@@ -2395,6 +2423,7 @@ html[data-theme="dark"] .service-item {
 }
 
 html[data-theme="dark"] .service-years,
+html[data-theme="dark"] .photos-more,
 html[data-theme="dark"] .service-more {
   color: rgba(229, 233, 244, 0.5);
 }

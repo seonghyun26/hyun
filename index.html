@@ -416,7 +416,8 @@ title: Home
         {% endif %}
         <!-- <p style="margin-bottom: 10px;">Taken by FUJIFILM X-T30 II and iPhone 12 Pro</p> -->
         {% if site.data.photos.photos.size > 0 %}
-          <div class="photo-gallery">
+          {% assign photo_batch = 12 %}<!-- Four rows of three photos -->
+          <div class="photo-gallery" id="photo-gallery">
             {%- comment -%}
               Liquid's sort is not stable, so photos sharing a year-month came out
               in a different order from one build to the next. Sort a composite key
@@ -439,7 +440,7 @@ title: Home
             {% for key in sorted_keys %}
               {% assign photo_index = key | split: "|" | last | minus: 10000 %}
               {% assign photo = site.data.photos.photos[photo_index] %}
-              <button type="button" class="photo-item" aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Open photo: {{ photo.caption | default: photo.location | default: 'Photo' | escape }}" data-photo-index="{{ forloop.index0 }}" {% if photo.camera %}data-camera="{{ photo.camera | escape }}"{% endif %} {% if photo.date %}data-date="{{ photo.date | escape }}"{% endif %}>
+              <button type="button" class="photo-item"{% if forloop.index > photo_batch %} hidden{% endif %} aria-haspopup="dialog" aria-controls="photo-lightbox" aria-label="Open photo: {{ photo.caption | default: photo.location | default: 'Photo' | escape }}" data-photo-index="{{ forloop.index0 }}" {% if photo.camera %}data-camera="{{ photo.camera | escape }}"{% endif %} {% if photo.date %}data-date="{{ photo.date | escape }}"{% endif %}>
                 <img src="{{ photo.image | prepend: site.baseurl }}" alt="{{ photo.caption | escape }}" loading="lazy" />
                 {% if photo.caption or photo.location %}
                   <span class="photo-overlay">
@@ -450,6 +451,10 @@ title: Home
               </button>
             {% endfor %}
           </div>
+
+          {% if sorted_keys.size > photo_batch %}
+            <button type="button" class="photos-more" aria-controls="photo-gallery" data-batch="{{ photo_batch }}">and more...</button>
+          {% endif %}
 
           <!-- Lightbox -->
           <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo viewer">

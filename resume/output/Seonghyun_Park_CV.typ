@@ -6,7 +6,7 @@
   name: "Seonghyun Park",
   title: "Seonghyun Park - CV",
   footer: context { [#emph[Seonghyun Park -- #str(here().page())\/#str(counter(page).final().first())]] },
-  top-note: [ #emph[Last updated in Oct 2026] ],
+  top-note: [ #emph[Last updated in Dec 2026] ],
   locale-catalog-language: "en",
   text-direction: ltr,
   page-size: "us-letter",
@@ -80,8 +80,8 @@
   entries-highlights-space-between-bullet-and-text: 0.5em,
   date: datetime(
     year: 2026,
-    month: 10,
-    day: 10,
+    month: 12,
+    day: 20,
   ),
 )
 
@@ -246,7 +246,7 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
 
     #strong[#emph[Seonghyun Park]], Shuan Chen, Jun Jin Choong, Noboru Kuno, Gyubok Lee, Kaushalya Madhawa, Keisuke Ozawa, Hikaru Shindo, Sungsoo Ahn
 
-    NeurIPS 2026 Workshop, AI4DD
+    ICLR 2027
 
   ],
 )

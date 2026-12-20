@@ -2,6 +2,30 @@ instagram: "https://www.instagram.com/yun._.pictures/"
 
 photos:
 
+  - image: "/assets/img/camera/261213_bondi_icebergs.jpeg"
+    caption: "Waves at Bondi Icebergs"
+    location: "Sydney, Australia"
+    date: "2026-12"
+    camera: "FUJIFILM X-T30 II"
+
+  - image: "/assets/img/camera/261211_sydney_harbour_bridge.jpeg"
+    caption: "Sunset at the Sydney Harbour Bridge"
+    location: "Sydney, Australia"
+    date: "2026-12"
+    camera: "FUJIFILM X-T30 II"
+
+  - image: "/assets/img/camera/261208_north_sydney_olympic_pool.jpeg"
+    caption: "North Sydney Olympic Pool"
+    location: "Sydney, Australia"
+    date: "2026-12"
+    camera: "FUJIFILM X-T30 II"
+
+  - image: "/assets/img/camera/261208_sydney_opera_house.jpeg"
+    caption: "Crossing Sydney Harbour by ferry"
+    location: "Sydney, Australia"
+    date: "2026-12"
+    camera: "FUJIFILM X-T30 II"
+
   - image: "/assets/img/camera/260831_hakuba.jpeg"
     caption: "Happo-ike pond"
     location: "Chubusangaku National Park, Hakuba, Nagano, Japan"

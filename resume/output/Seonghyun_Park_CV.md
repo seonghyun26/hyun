@@ -113,7 +113,7 @@ Organization-wide task prioritization and landing funnel renewal
 
 ***Seonghyun Park***, Shuan Chen, Jun Jin Choong, Noboru Kuno, Gyubok Lee, Kaushalya Madhawa, Keisuke Ozawa, Hikaru Shindo, Sungsoo Ahn
 
-NeurIPS 2026 Workshop, AI4DD
+ICLR 2027
 
 
 

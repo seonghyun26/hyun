@@ -420,6 +420,31 @@ $(document).ready(function() {
     }
   });
 
+  // Hidden lazy images start loading only when their rows are revealed.
+  $('.photos-more').on('click', function() {
+    var gallery = document.getElementById('photo-gallery');
+    var remaining = gallery.querySelectorAll('.photo-item[hidden]');
+    var startTop = this.getBoundingClientRect().top;
+    var count = Math.min(Number(this.dataset.batch), remaining.length);
+    for (var i = 0; i < count; i++) remaining[i].hidden = false;
+    if (gallery.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (count < remaining.length) {
+        var shift = startTop - this.getBoundingClientRect().top;
+        this.animate([
+          { transform: 'translateY(' + shift + 'px)' },
+          { transform: 'translateY(0)' }
+        ], { duration: 450, easing: 'ease-out' });
+      }
+      for (var j = 0; j < count; j++) {
+        remaining[j].animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 350, delay: 100, easing: 'ease-out', fill: 'backwards'
+        });
+      }
+    }
+    if (count) remaining[0].focus({ preventScroll: true });
+    if (count === remaining.length) this.remove();
+  });
+
   // Photo lightbox
   var photoItems = [];
   var currentPhotoIndex = 0;
