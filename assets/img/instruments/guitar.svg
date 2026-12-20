@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#303948" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+  <g transform="rotate(40 60 60)">
+    <!-- Single cutaway, maple headstock and two chrome pickups -->
+    <path fill="#303643" d="M58 61C48 54 36 59 37 70C37 75 42 79 37 85C26 97 31 110 44 115C54 119 72 118 80 112C89 105 91 94 84 86C80 81 79 78 82 72C85 66 80 64 77 67C72 73 67 70 64 62Z"/>
+    <path d="M42 72C40 66 44 61 50 63M36 95C32 108 48 114 61 113" stroke="#747c89" stroke-width="2.6"/>
+    <path fill="#ffffff" stroke="#9299a6" stroke-width="1.4" d="M56 63C46 66 45 70 48 77L41 88H70Q72 76 76 72L65 70Z"/>
+    <path fill="#edbe86" d="M56 18L52 2Q51-5 57-4C62-4 61 4 65 7Q69 10 64 17Z"/>
+    <path stroke-width="2" d="M52 -1h-3m3.8 3.4h-3m3.8 3.4h-3m3.8 3.4h-3m3.8 3.4h-3m3.8 3.4h-3"/>
+    <path fill="#58433c" d="M56 17H64L66 71H54Z"/>
+    <path stroke="#dbd2ba" stroke-width="1.3" d="M56 24h8m-8 7h8m-8 7h8m-9 6h10m-10 6h10m-10 5h10m-10 5h10m-10 5h10"/>
+    <g fill="#e4e9ec" stroke-width="1.6">
+      <rect x="50" y="72" width="20" height="8" rx="2"/>
+      <rect x="50" y="87" width="20" height="8" rx="2"/>
+      <rect x="50" y="99" width="20" height="5" rx="1"/>
+      <rect x="74" y="85" width="5.5" height="19" rx="2.7"/>
+    </g>
+    <path stroke="#b6b6ae" stroke-width=".9" d="M58 17l-2 84m6-84 2 84"/>
+    <path stroke-width="2.6" d="M77 94v.1m0 6v.1"/>
+  </g>
+</svg>

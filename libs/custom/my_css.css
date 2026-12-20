@@ -855,18 +855,22 @@ h4 {
 
 /* ================ Music ================ */
 .music-filters {
+  container-type: inline-size;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: clamp(4px, 2vw, 26px);
-  margin: 0 0 2.4rem;
+  gap: clamp(10px, 4.2vw, 54px);
+  padding: clamp(10px, 1.4vw, 18px) 0 clamp(24px, 3.6vw, 46px);
 }
 
 .music-filters button {
   display: grid;
   place-items: center;
-  gap: 8px;
-  width: min(18%, 114px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1.5em;
+  gap: 12px;
+  min-width: 0;
+  width: min(19%, 136px);
   height: auto;
   margin: 0;
   padding: 0;
@@ -882,34 +886,41 @@ h4 {
 }
 
 .music-filters button[data-instrument="all"] {
+  grid-template-rows: auto;
+  height: min(114px, 17.5cqw);
   width: min(12%, 66px);
   font-size: clamp(14px, 2vw, 18px);
   font-weight: 600;
 }
 
-.music-filters img {
-  width: 100%;
+.instrument-art {
+  display: block;
+  width: min(100%, 114px);
   height: auto;
   aspect-ratio: 1;
-  object-fit: contain;
-  transform: rotate(var(--angle, 0deg));
 }
 
-.music-filters [data-instrument="bass"] { --angle: 39deg; }
-.music-filters [data-instrument="guitar"] { --angle: -36deg; }
-.music-filters [data-instrument="violin"] { --angle: 30deg; }
+.instrument-label {
+  align-self: start;
+  width: max-content;
+  justify-self: center;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .instrument-art {
+  filter: drop-shadow(0 0 1px #c1c9da);
+}
+
+.music-filters button[aria-pressed="true"] .instrument-art {
+  background: radial-gradient(circle, var(--accent-wash) 52%, transparent 68%);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .music-filters img { transition: transform .22s ease; }
-  .music-filters button:is(:hover, :focus-visible, [aria-pressed="true"]) img {
-    transform: translateY(-3px) rotate(var(--angle, 0deg)) scale(1.07);
+  .instrument-art { transition: transform .22s ease; }
+  .music-filters button:is(:hover, :focus-visible, [aria-pressed="true"]) .instrument-art {
+    transform: translateY(-3px) scale(1.06);
   }
 }
-
-.instrument-credits { margin: .7rem 0; font-size: var(--fs-sub); }
-.instrument-credits summary { cursor: pointer; color: var(--accent); }
-.instrument-credits ul { margin: .5rem 0; }
-.instrument-credits li { margin-bottom: .25rem; }
 
 .music-filters button:hover { color: var(--accent); }
 .music-filters button[aria-pressed="true"] { color: var(--accent-strong); }

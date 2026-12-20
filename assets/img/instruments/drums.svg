@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#303948" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Brass cymbals and stands -->
+  <path d="M18 23v66m-10 7 10-13 10 13m70-80v72m-9 7 9-13 10 13M31 81l-1 17m59-17 1 17"/>
+  <g fill="#f0c77a">
+    <path d="M4 34Q6 30 15 29Q18 25 21 29Q34 30 35 35Q19 39 4 34Z" transform="rotate(9 18 32)"/>
+    <path d="M79 27Q81 23 95 21Q98 17 101 21Q115 22 117 27Q100 31 79 27Z" transform="rotate(-12 98 24)"/>
+  </g>
+  <g fill="#ad6750">
+    <path d="M11 61h26v20Q24 88 11 81Z"/>
+    <path d="M83 56h27v22Q96 85 83 78Z"/>
+    <path d="M36 38h24v18H36Z" transform="rotate(9 48 47)"/>
+    <path d="M64 37h22v18H64Z" transform="rotate(-9 75 46)"/>
+  </g>
+  <path d="M16 65v13m13-13v13m60-17v14m14-14v14M41 43v9m10-7v8m17-10v9m12-10v9" stroke="#efd4b6" stroke-width="2.5"/>
+  <g fill="#fff8eb">
+    <ellipse cx="24" cy="61" rx="13" ry="4"/>
+    <ellipse cx="96.5" cy="56" rx="13.5" ry="4"/>
+    <ellipse cx="49" cy="38" rx="12" ry="3.5" transform="rotate(9 49 38)"/>
+    <ellipse cx="74" cy="37" rx="11" ry="3.5" transform="rotate(-9 74 37)"/>
+  </g>
+  <path d="M41 90l-6 12m44-12 6 12" stroke-width="3"/>
+  <circle cx="60" cy="77" r="26" fill="#a95e43"/>
+  <circle cx="60" cy="77" r="21.5" fill="#fffaf1"/>
+  <path d="M44 79Q44 67 55 62" stroke="#e7dcca" stroke-width="3"/>
+  <circle cx="68" cy="86" r="3" fill="#303948"/>
+  <!-- Pair of maple-coloured sticks -->
+  <g transform="rotate(-40 92 89)" stroke-width="1.5" fill="#f7d7a5">
+    <path d="M60 86q0-2 2-2l53 1q5-3 5 1t-5 1l-53 1q-2 0-2-2Z"/>
+    <path d="M60 93q0-2 2-2l53 1q5-3 5 1t-5 1l-53 1q-2 0-2-2Z"/>
+    <path d="M75 84v4m3-4v4m-3 3v4m3-4v4" stroke="#aa503b"/>
+  </g>
+</svg>

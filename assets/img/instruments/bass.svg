@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#303948" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(40 60 60)">
+    <!-- Offset ivory body and tortoiseshell guard -->
+    <path fill="#fff9ea" d="M58 71C44 71 50 55 43 56C34 58 44 73 39 83C36 89 29 94 32 103C34 114 48 119 62 117C80 115 88 103 85 94C83 87 75 86 76 80C77 75 83 71 79 68C75 65 71 75 63 73Z"/>
+    <path stroke="#dfd5bf" stroke-width="4" d="M36 102Q44 118 69 111"/>
+    <path fill="#94534a" stroke-width="1.6" d="M45 68Q52 77 64 75L69 75C67 85 80 87 76 92C72 97 66 91 58 92C53 92 48 91 47 84Z"/>
+    <path fill="#e6b47d" d="M56 19C56 12 51 10 52 0C52-5 61-6 62 0C62 8 68 9 64 19Z"/>
+    <path d="M52 0h-4m5 5h-4m6 5h-4m6 5h-4" stroke-width="3"/>
+    <path fill="#dca56b" d="M56 17H64L66 79H54Z"/>
+    <path stroke="#493c39" stroke-width="2.5" d="M59 28h2m-2 11h2m-2 10h2m-3 9h4m-4 8h4m-4 7h4"/>
+    <path stroke-width="4" d="M52 84h16M52 96h16"/>
+    <path fill="#cbd2d9" stroke-width="1.5" d="M51 102h18v6H51z"/>
+    <path stroke="#fff4da" stroke-width=".85" d="M58 18l-2 86m6-86 2 86"/>
+    <path stroke-width="3.6" d="M73 94h.1m3.5 4h.1m-2 5h.1"/>
+  </g>
+</svg>

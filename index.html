@@ -341,9 +341,10 @@ title: Home
         <div class="music-filters" role="group" aria-label="Filter by instrument">
           <button type="button" data-instrument="all" aria-pressed="true">{{ hobbies.all_instruments | escape }}</button>
           {% for instrument in site.data.instruments %}
-            <button type="button" data-instrument="{{ instrument.id }}" aria-pressed="false" title="{{ instrument.name | escape }}">
-              <img src="{{ '/assets/img/instruments/' | append: instrument.image | relative_url }}" alt="" loading="lazy" width="100" height="100">
-              {{ instrument.id | capitalize }}
+            <button type="button" data-instrument="{{ instrument.id }}" aria-pressed="false"
+                    aria-label="{{ instrument.id | capitalize }}{% if instrument.model %} — {{ instrument.model | escape }}{% endif %}">
+              <img class="instrument-art" src="{{ '/assets/img/instruments/' | append: instrument.image | relative_url }}" alt="" loading="lazy" width="114" height="114">
+              {% if instrument.model %}<span class="instrument-label">{{ instrument.short_name | default: instrument.model | escape }}</span>{% endif %}
             </button>
           {% endfor %}
         </div>
@@ -399,16 +400,7 @@ title: Home
     <a href="https://www.cyhuh.com/">
     ChaeYoung Huh
     </a> for the profile photo transitions!
-    <details class="instrument-credits">
-      <summary>Instrument photo credits</summary>
-      Images from Wikimedia Commons, resized and converted to WebP. Each image retains the license shown.
-      <ul>
-        {% for instrument in site.data.instruments %}
-          <li><a href="{{ instrument.source }}">{{ instrument.name }}</a> by {{ instrument.author }}
-            (<a href="{{ instrument.license_url }}">{{ instrument.license }}</a>)</li>
-        {% endfor %}
-      </ul>
-    </details>
+    <br/>
     Feel free to use from my version of the template on <a href="https://github.com/seonghyun26/hyun"><i class="fa fa-github" aria-hidden="true"></i>Github</a>.
     If you end up using it, just drop me an <a href="mailto:hyun26@kaist.ac.kr">email</a>, happy to see people using it! 😆
 </div>
