@@ -1,3 +1,13 @@
+title: Hobbies
+intro: "I love music, coffee, and traveling!"
+photos_tab: "📷 Photos"
+music_tab: "🎶 Music"
+instagram_label: "More Photos here!"
+show_photos: "All photos"
+hide_photos: "Hide photos"
+load_more: "load more"
+all_instruments: ALL
+
 hobbies:
   # One of bass, drums, guitar, violin. Entries without a video stay unpublished.
   - title: "? - Måneskin"

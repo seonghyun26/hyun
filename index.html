@@ -234,19 +234,20 @@ title: Home
 
 <!-- ========== HOBBIES ========== -->
 <div class="docs-section" id="hobbies">
-  <h4>Hobbies</h4>
+  {% assign hobbies = site.data.hobbies %}
+  <h4>{{ hobbies.title | escape }}</h4>
   <div id="hobbies-content">
-    <p style="margin-bottom: 10px;">I love music, coffee, and traveling!</p>
+    <p style="margin-bottom: 10px;">{{ hobbies.intro | escape }}</p>
 
     <ul class="tab-nav">
-      <li><button type="button" class="button active" data-ref="#hobbies-photos">📷 Photos</button></li>
-      <li><button type="button" class="button" data-ref="#hobbies-music">🎶 Music</button></li>
+      <li><button type="button" class="button active" data-ref="#hobbies-photos">{{ hobbies.photos_tab | escape }}</button></li>
+      <li><button type="button" class="button" data-ref="#hobbies-music">{{ hobbies.music_tab | escape }}</button></li>
     </ul>
 
     <div class="tab-content">
       <div class="tab-pane active" id="hobbies-photos">
         {% if site.data.photos.instagram %}
-          <p class="photos-instagram">More Photos here! <a class="photos-instagram-link" href="{{ site.data.photos.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></p>
+          <p class="photos-instagram">{{ hobbies.instagram_label | escape }} <a class="photos-instagram-link" href="{{ site.data.photos.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></p>
         {% endif %}
         {% if site.data.photos.photos.size > 0 %}
           <div class="strip-fold">
@@ -261,7 +262,7 @@ title: Home
                  data-world="{{ '/assets/img/photo-world.svg' | relative_url }}"
                  data-lib="{{ '/libs/external/leaflet/' | relative_url }}"></div>
           </div>
-          <button class="photos-more" id="photos-toggle" type="button" aria-controls="photo-archive" aria-expanded="false">All photos ({{ site.data.photos.photos.size }})</button>
+          <button class="photos-more" id="photos-toggle" type="button" aria-controls="photo-archive" aria-expanded="false" data-hide="{{ hobbies.hide_photos | escape }}">{{ hobbies.show_photos | escape }} ({{ site.data.photos.photos.size }})</button>
           <div id="photo-archive" inert>
             <div class="photo-archive-content">
               {% assign photo_batch = 12 %}<!-- Four rows of three photos -->
@@ -302,7 +303,7 @@ title: Home
                 {% endfor %}
               </div>
 
-              <button type="button" class="photos-more" aria-controls="photo-gallery"{% if sorted_keys.size <= photo_batch %} hidden{% endif %}>load more</button>
+              <button type="button" class="photos-more" aria-controls="photo-gallery"{% if sorted_keys.size <= photo_batch %} hidden{% endif %}>{{ hobbies.load_more | escape }}</button>
             </div>
           </div>
 
@@ -338,7 +339,7 @@ title: Home
 
       <div class="tab-pane" id="hobbies-music">
         <div class="music-filters" role="group" aria-label="Filter by instrument">
-          <button type="button" data-instrument="all" aria-pressed="true">ALL</button>
+          <button type="button" data-instrument="all" aria-pressed="true">{{ hobbies.all_instruments | escape }}</button>
           {% for instrument in site.data.instruments %}
             <button type="button" data-instrument="{{ instrument.id }}" aria-pressed="false" title="{{ instrument.name | escape }}">
               <img src="{{ '/assets/img/instruments/' | append: instrument.image | relative_url }}" alt="" loading="lazy" width="100" height="100">

@@ -529,13 +529,14 @@ $(document).ready(function() {
       });
     });
 
+    var showPhotosLabel = $('#photos-toggle').text();
     $('#photos-toggle').on('click', function() {
       var archive = document.getElementById('photo-archive');
       var opening = document.getElementById('hobbies-photos').classList.toggle('archive-open');
       archive.inert = !opening;
       document.querySelector('.strip-fold').inert = opening;
       this.setAttribute('aria-expanded', opening);
-      this.textContent = opening ? 'Hide photos' : 'All photos (' + allPhotos.length + ')';
+      this.textContent = opening ? this.dataset.hide : showPhotosLabel;
     });
 
     var mapElement = document.getElementById('photo-map');
