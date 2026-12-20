@@ -978,6 +978,7 @@ html[data-theme="dark"] .instrument-art {
 
 /*  ================ Photo Gallery styling  ================ */
 .photos-instagram {
+  text-align: center;
   /* Skeleton gives ul.tab-nav a 2.5rem bottom margin; pull this caption back up
      so it sits close under the tab divider without changing the other tabs. */
   margin-top: -1.8rem;
@@ -1108,7 +1109,7 @@ html[data-theme="dark"] .instrument-art {
 }
 
 #photo-map {
-  margin-inline: calc((var(--arrow-size) + var(--arrow-gap) + var(--map-padding)) / 2);
+  margin-inline: calc(var(--arrow-size) + var(--arrow-gap));
   /* Match a 3:4 tile in the three-column archive, leaving room to scroll. */
   height: calc((100cqw - 2 * var(--gallery-gap)) / 3 * 4 / 3);
   max-height: max(150px, 100dvh - 220px);
@@ -1146,11 +1147,6 @@ html[data-theme="dark"] .instrument-art {
   color: white;
   font: 600 13px/28px sans-serif;
   text-align: center;
-}
-
-#photo-map .photo-pin.approximate {
-  background: #fff;
-  border: 3px solid #707070;
 }
 
 #photo-map .leaflet-control-attribution {
