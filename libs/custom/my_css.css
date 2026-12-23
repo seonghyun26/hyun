@@ -203,6 +203,15 @@ h4 {
   text-transform: none;
 }
 
+/* One width for every link under a paper, so they line up as columns from one
+   entry to the next. Wide enough for the longest label, "Project" or "BibTeX",
+   and its icon; the label is centered, so the side padding is not needed. */
+.paper .paper-buttons .button {
+  width: 110px;
+  padding: 0;
+  text-align: center;
+}
+
 .paper .button .fa,
 .paper .button .ai,
 .paper .button .paper-icon {
