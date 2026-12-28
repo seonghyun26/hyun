@@ -8,7 +8,7 @@ experiences:
 
   - place: "SB Intuitions"
     logo: "/assets/img/logo/sbintuitions.png"
-    time: "Fall - Present, 2026"
+    time: "Sep, 2026 – Present"
     title: "Remote collaboration"
     subtitle: "AI4Science Team"
     category: "work"
@@ -38,9 +38,17 @@ experiences:
     category: "school"
     url: "https://ml.postech.ac.kr/"
 
+  - place: "POSTECH"
+    logo: "/assets/img/logo/postech.png"
+    time: "Jul, 2022 – Jan, 2023"
+    title: "Research Intern"
+    subtitle: "Machine Learning (ML) Lab"
+    category: "work"
+    url: "https://ml.postech.ac.kr/"
+
   - place: "INSA Lyon"
     logo: "/assets/img/logo/insa-lyon.png"
-    time: "Winter - Summer, 2022"
+    time: "Jan, 2022 – Jun, 2022"
     title: "Exchange student"
     subtitle: "Bioinformatique"
     category: "school"
@@ -48,7 +56,7 @@ experiences:
 
   - place: "Bagelcode"
     logo: "/assets/img/logo/bagelcode.png"
-    time: "Summer, 2021"
+    time: "Jun, 2021 – Aug, 2021"
     title: "Business Analyst, Intern"
     subtitle: "BA Team"
     category: "work"
@@ -56,7 +64,7 @@ experiences:
 
   - place: "Sellerhub"
     logo: "/assets/img/logo/sellerhub.png"
-    time: "Summer, 2020"
+    time: "Jul, 2020 – Aug, 2020"
     title: "Product Manager, Intern"
     subtitle: "PM Team"
     category: "work"
