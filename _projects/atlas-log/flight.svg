@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" fill="none">
+  <title>Seoul to Sydney</title>
+  <defs>
+    <path id="route" d="M540 358 Q943 506 790 1025"/>
+    <path id="jet" d="M16 0 Q15 -3 6 -3 L-3 -16 H-7 L-4 -3 L-12 -2 L-15 -7 H-17 L-16 0 L-17 7 H-15 L-12 2 L-4 3 L-7 16 H-3 L6 3 Q15 3 16 0Z" transform="scale(5)" fill="#fffef2" stroke="#124e35" stroke-width="1.8" stroke-linejoin="round"/>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion:no-preference) { .still {display:none} }
+    @media (prefers-reduced-motion:reduce) { .motion {display:none} }
+  </style>
+  <use href="#route" stroke="#124e35" stroke-width="15" stroke-dasharray="7 33" stroke-linecap="round"/>
+  <g fill="#075431" stroke="#ffffeb" stroke-width="10">
+    <circle cx="540" cy="358" r="24"/><circle cx="790" cy="1025" r="24"/>
+  </g>
+  <use class="still" href="#jet" transform="translate(804 599) rotate(69)"/>
+  <g class="motion">
+    <circle cx="790" cy="1025" r="24" stroke="#07663c" stroke-width="7">
+      <animate attributeName="r" values="24;24;78;78" keyTimes="0;.78;.97;1" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.77;.8;.97;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <animateMotion dur="10s" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.81;1" repeatCount="indefinite">
+        <mpath href="#route"/>
+      </animateMotion>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.07;.74;.81;1" dur="10s" repeatCount="indefinite"/>
+      <use href="#jet"/>
+    </g>
+  </g>
+</svg>

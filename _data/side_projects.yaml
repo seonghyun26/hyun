@@ -10,10 +10,11 @@ projects:
     selected: y
 
   - title: "Atlas Log"
-    subtitle: "Recording travel experiences across the globe"
+    subtitle: "Recording travel experience"
     date: "2026-09-28"
-    description: "Ongoing, TBA"
-    thumbnail: "/projects/atlas-log/preview.png"
+    include: "_projects/atlas-log/index.md"
+    code: "https://github.com/seonghyun26/trail-exp"
+    scene: "atlas"
     selected: y
 
   - title: "Scholar2BibTeX"

@@ -1,5 +1,7 @@
 <div class="side-project-card-image project-image-{{ project.title | slugify }}{% if include.hero %} project-hero{% endif %}">
-  {% if project.thumbnail %}
+  {% if project.scene == "atlas" %}
+    {% include atlas-scene.html %}
+  {% elsif project.thumbnail %}
     {% if project.thumbnail_dark %}
       <img class="project-dark-image" src="{{ project.thumbnail_dark | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
     {% endif %}
