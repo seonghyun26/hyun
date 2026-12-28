@@ -18,7 +18,7 @@ projects:
     selected: y
 
   - title: "Scholar2BibTeX"
-    subtitle: "Auto-pasting BibTeX to clipboard"
+    subtitle: "Auto-pasting BibTex"
     date: "2026-08-26"
     include: "_projects/scholar2bibtex/index.md"
     code: "https://github.com/seonghyun26/scholar2bibtex"

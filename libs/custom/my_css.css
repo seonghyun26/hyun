@@ -2024,6 +2024,11 @@ body.has-overlay {
   box-shadow: none;
 }
 
+.side-project-modal-body .project-image-scholar2bibtex {
+  width: min(100%, 310px);
+  aspect-ratio: 694 / 802;
+}
+
 .project-contents {
   padding: 16px 20px;
   border-radius: 10px;
