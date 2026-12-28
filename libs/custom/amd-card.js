@@ -69,6 +69,35 @@ function smoothRibbon(repr) {
   }
 }
 
+function enableRotation(stage) {
+  const control = document.querySelector('.project-hero .amd-rotate');
+  if (!control) return;
+  const reset = () => stage.viewerControls.rotate(initialRotation);
+  host.addEventListener('amd-reset', reset);
+  let lastX, lastY;
+  control.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    control.setPointerCapture(event.pointerId);
+    lastX = event.clientX;
+    lastY = event.clientY;
+  });
+  control.addEventListener('pointermove', event => {
+    if (!control.hasPointerCapture(event.pointerId)) return;
+    stage.trackballControls.rotate(lastX - event.clientX, lastY - event.clientY);
+    lastX = event.clientX;
+    lastY = event.clientY;
+  });
+  control.addEventListener('keydown', event => {
+    const steps = {ArrowLeft: [16, 0], ArrowRight: [-16, 0], ArrowUp: [0, 16], ArrowDown: [0, -16]};
+    if (event.key === 'Home') reset();
+    else if (steps[event.key]) stage.trackballControls.rotate(...steps[event.key]);
+    else return;
+    event.preventDefault();
+  });
+}
+
+const initialRotation = [-0.15, 0.32, -0.52, 0.7776246];
+
 async function init() {
   await Promise.all([import('../vendor/ngl/ngl-2.4.0.js'), import('./research-rendering.js')]);
   model = window.ResearchRendering.createRenderer(host, 'amd-card-ready', {
@@ -98,7 +127,7 @@ async function init() {
   });
   model.stage.viewerControls.center([0, 0, 0]);
   // Tilt the hairpin across the landscape card to separate the two strands.
-  model.stage.viewerControls.rotate([-0.15, 0.32, -0.52, 0.7776246]);
+  model.stage.viewerControls.rotate(initialRotation);
   // The same orthographic canvas moves between the card and its larger dialog.
   model.afterResize = () => model.stage.viewerControls.distance(24);
   model.afterResize();
@@ -106,6 +135,7 @@ async function init() {
   await model.readyPromise;
   if (model.failed) return;
   smoothRibbon(ribbon.repr);
+  enableRotation(model.stage);
   draw = angle => {
     bend(angle);
     component.updateRepresentations({position: true});

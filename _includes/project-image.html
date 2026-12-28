@@ -7,9 +7,11 @@
     {% endif %}
     <img src="{{ project.thumbnail | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
     {% if project.structure %}
-      {% unless include.hero %}
+      {% if include.hero %}
+      <div class="amd-rotate" tabindex="0" role="group" aria-label="Chignolin. Drag or use arrow keys to rotate. Press Home to reset.">Drag to rotate</div>
+      {% else %}
       <div class="amd-ngl" data-structure="{{ project.structure | relative_url }}" aria-hidden="true"></div>
-      {% endunless %}
+      {% endif %}
       <div class="amd-bubbles" aria-hidden="true">
         {% for bubble in (1..8) %}<span></span>{% endfor %}
       </div>

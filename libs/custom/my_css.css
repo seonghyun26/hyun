@@ -1669,6 +1669,26 @@ html[data-theme="dark"] .side-project-card-image .project-dark-image {
   visibility: hidden;
 }
 
+.amd-rotate {
+  display: none;
+  position: absolute;
+  inset: 0 18%;
+  z-index: 1;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  color: #305970;
+  font-size: 12px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.project-hero:has(.amd-ngl[data-renderer="ngl"]) .amd-rotate { display: flex; }
+.amd-rotate:active { cursor: grabbing; }
+.amd-rotate:focus-visible { outline: 2px solid #366ac7; outline-offset: -3px; }
+
 .amd-ngl[data-renderer="ngl"] { visibility: visible; }
 .side-project-card-image.project-image-amd:has([data-renderer="ngl"]) img { visibility: hidden; }
 

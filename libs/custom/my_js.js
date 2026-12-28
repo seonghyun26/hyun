@@ -340,7 +340,11 @@ $(document).ready(function() {
 
   function closeProjectModal() {
     if (!$('.side-project-modal.open').length) return;
-    $('.side-project-card .amd-bubbles').before($('.side-project-modal.open .amd-ngl'));
+    var molecule = document.querySelector('.side-project-modal.open .amd-ngl');
+    if (molecule) {
+      molecule.dispatchEvent(new Event('amd-reset'));
+      $('.side-project-card .amd-bubbles').before(molecule);
+    }
     $('.side-project-modal.open').removeClass('open').attr('aria-hidden', 'true');
     unlockPageScroll();
     if (projectTrigger) projectTrigger.focus({ preventScroll: true });
