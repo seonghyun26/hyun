@@ -413,6 +413,20 @@ $(document).ready(function() {
       });
       animation.onfinish = function() {
         outgoing.remove();
+    var tab = document.querySelector('[data-ref="#hobbies-music"]');
+    // Prepare connections on intent, without mounting players on the Photos tab.
+    function warmPlayer() {
+      tab.removeEventListener('pointerenter', warmPlayer);
+      tab.removeEventListener('focus', warmPlayer);
+      ['https://www.youtube.com', 'https://i.ytimg.com'].forEach(function(origin) {
+        var hint = document.createElement('link');
+        hint.rel = 'preconnect';
+        hint.href = origin;
+        document.head.appendChild(hint);
+      });
+    }
+    tab.addEventListener('pointerenter', warmPlayer);
+    tab.addEventListener('focus', warmPlayer);
         this.cancel();
         animation = null;
       };
@@ -448,7 +462,10 @@ $(document).ready(function() {
       touch = null;
     });
     desktop.addEventListener('change', render);
-    new MutationObserver(render).observe(panel, {attributes: true, attributeFilter: ['class']});
+    // The tab plugin toggles the active class even on a repeated click.
+    new MutationObserver(function() {
+      if (panel.classList.contains('active') !== track.hasChildNodes()) render();
+    }).observe(panel, {attributes: true, attributeFilter: ['class']});
     render();
   }
 
