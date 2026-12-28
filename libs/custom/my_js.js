@@ -64,7 +64,7 @@ $(document).ready(function() {
   function buildTOC() {
     // No heading: the list of section names is its own label, and a "Contents"
     // title only costs height in a panel that is already small.
-    var toc = $('<div id="floating-toc" aria-label="Contents"><ul></ul></div>');
+    var toc = $('<nav id="floating-toc" aria-label="Contents"><ul></ul></nav>');
     var $sections = $('.docs-section').filter(function() {
       return this.id && $(this).find('h4').length;
     });
