@@ -81,7 +81,7 @@
   date: datetime(
     year: 2026,
     month: 12,
-    day: 20,
+    day: 28,
   ),
 )
 
@@ -186,6 +186,21 @@ I'm a second-year Ph.D. student at #link("https://gsai.kaist.ac.kr/")[Graduate S
 )
 
 == Experience
+
+#regular-entry(
+  [
+    #text(size: 11pt)[#strong[SB Intuitions], Remote collaboration]
+
+    #summary[AI4Science Team]
+
+  ],
+  [
+    Seoul, South Korea
+
+    Fall 2026 – Present
+
+  ],
+)
 
 #regular-entry(
   [

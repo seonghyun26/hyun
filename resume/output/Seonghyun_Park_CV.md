@@ -78,6 +78,16 @@ Computer Science and Engineering (CSE)
 
 
 # Experience
+## **SB Intuitions**, Remote collaboration
+
+Seoul, South Korea
+
+Fall 2026 – Present
+
+AI4Science Team
+
+
+
 ## **Machine Learning Lab**, Research intern
 
 Pohang, South Korea

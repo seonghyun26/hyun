@@ -46,6 +46,11 @@ cv:
       start_date: 2019-02
       end_date: 2023-02
     Experience:
+    - company: SB Intuitions
+      location: Seoul, South Korea
+      position: Remote collaboration
+      date: Fall 2026 – Present
+      summary: AI4Science Team
     - company: Machine Learning Lab
       position: Research intern
       location: Pohang, South Korea
