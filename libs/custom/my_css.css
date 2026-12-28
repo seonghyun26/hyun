@@ -1465,6 +1465,7 @@ html[data-theme="dark"] .photo-land {
 
 /*  ================ Side Projects styling  ================ */
 .side-projects-grid {
+  --rail-card-min: 245px;
   --rail-fade: 56px;
   --rail-edge-left: 1;
   --rail-edge-right: 1;
@@ -1582,21 +1583,20 @@ html[data-theme="dark"] .photo-land {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   aspect-ratio: 1;
   flex: 1 1 0;
-  min-width: 195px;
-  max-width: 260px;
+  min-width: var(--rail-card-min);
+  max-width: 285px;
   scroll-snap-align: start;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* When the viewport is too narrow to fit all cards comfortably, widen each
-   card instead of cramping them and let the horizontal rail scroll cleanly. */
 .side-projects-grid.is-overflowing .side-project-card {
-  flex: 0 0 245px;
-  min-width: 245px;
-  max-width: 260px;
+  flex: 0 0 var(--rail-card-width);
+  min-width: 0;
+  max-width: none;
 }
 
 .side-project-card:hover {
@@ -1610,6 +1610,7 @@ html[data-theme="dark"] .photo-land {
 
 /* Image area — top 75% */
 .side-project-card-image {
+  position: relative;
   flex: 3;
   overflow: hidden;
   display: flex;
@@ -1644,6 +1645,7 @@ html[data-theme="dark"] .photo-land {
 /* Footer area — bottom 25% */
 .side-project-card-footer {
   flex: 1;
+  min-height: 54px;
   display: flex;
   align-items: center;
   padding: 8px 14px;
@@ -1674,12 +1676,32 @@ html[data-theme="dark"] .photo-land {
 .side-project-card-subtitle {
   font-size: var(--fs-caption);
   color: rgba(0, 0, 0, 0.5);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Keep the GitHub link separate from the full-card dialog trigger. */
+.side-project-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.side-project-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: inherit;
 }
 
 .side-project-github-link {
+  position: relative;
+  z-index: 2;
   flex-shrink: 0;
   margin-left: 10px;
   color: #333;
@@ -1782,7 +1804,6 @@ body.has-overlay {
    colour like every other link on the page. */
 .side-project-modal-github-btn {
   flex: 0 0 auto;
-  margin-left: auto;
   display: inline-flex;
   align-items: baseline;
   color: rgba(0, 0, 0, 0.55);
@@ -1883,12 +1904,43 @@ body.has-overlay {
 
 }
 
-/* Half-width, centered figure inside a modal writeup */
-.side-project-modal-body img.modal-img-half {
-  width: 50%;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
+.side-project-modal-body .project-hero {
+  margin: 18px auto 22px;
+  width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+.side-project-modal-body .project-hero img {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.project-contents {
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: rgba(115, 142, 192, .09);
+}
+
+.project-contents ol {
+  margin: 6px 0 0;
+  columns: 2 260px;
+  list-style-position: outside;
+}
+
+.project-contents li {
+  break-inside: avoid;
+  margin-bottom: 2px;
+}
+
+.project-contents a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-contents a:is(:hover, :focus-visible) {
+  color: var(--accent);
 }
 
 /*
@@ -1923,14 +1975,13 @@ body.has-overlay {
 .side-project-modal-title-row {
   display: flex;
   align-items: center;
-  /* The GitHub link sits between the title and the close button, pushed over by
-     its own auto margin - so this gap is what separates it from the x. */
+  /* The title pushes both controls right, even without a GitHub link. */
   gap: 14px;
   margin-bottom: 2px;
 }
 
 .side-project-modal-title-row h5 {
-  margin-bottom: 0;
+  margin: 0 auto 0 0;
 }
 
 .side-project-modal-close {
@@ -1995,18 +2046,6 @@ body.has-overlay {
     padding: 6px 6px 10px;
     margin: -6px -6px 0;
     scroll-padding-inline: 6px;
-  }
-
-  .side-project-card {
-    flex: 0 0 210px;
-    min-width: 210px;
-    max-width: 220px;
-  }
-
-  .side-projects-grid.is-overflowing .side-project-card {
-    flex: 0 0 210px;
-    min-width: 210px;
-    max-width: 220px;
   }
 
   .side-project-card-title {

@@ -23,6 +23,7 @@ $(document).ready(function() {
   }
 
   function smoothScroll(e) {
+    if ($(this).closest('.project-contents').length) return;
     var target = this.hash;
     // Project links have their own modal handler, not a matching section ID.
     if (!target || target.indexOf('#side-project-') === 0) return;
@@ -129,7 +130,34 @@ $(document).ready(function() {
 
   // A viewport overlay must live outside the horizontally scrolling card rail.
   // In particular, iOS can clip fixed descendants of a touch scroller.
-  $('.side-project-modal').appendTo($body);
+  $('.side-project-modal').appendTo($body).each(function() {
+    const body = this.querySelector('.side-project-modal-body');
+    const headings = body.querySelectorAll('h2');
+    if (!headings.length) return;
+    const nav = document.createElement('nav');
+    nav.className = 'project-contents';
+    nav.setAttribute('aria-label', 'Project contents');
+    nav.innerHTML = '<strong>Contents</strong><ol></ol>';
+    headings.forEach((heading, i) => {
+      heading.id = 'section-' + this.id + '-' + (i + 1);
+      heading.tabIndex = -1;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent.replace(/^\d+\.\s*/, '');
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        heading.focus({preventScroll: true});
+        body.scrollTo({
+          top: body.scrollTop + heading.getBoundingClientRect().top - body.getBoundingClientRect().top - 16,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+      });
+      item.append(link);
+      nav.lastElementChild.append(item);
+    });
+    headings[0].before(nav);
+  });
 
   // Fade the clipped edges of the horizontal side-projects rail only when more
   // cards lie off-screen in that direction, and drive its custom pill scrollbar.
@@ -139,16 +167,31 @@ $(document).ready(function() {
     var railTrack = railBar && railBar.querySelector('.side-projects-scrollbar-track');
     var railThumb = railBar && railBar.querySelector('.side-projects-scrollbar-thumb');
 
-    function updateProjectRailUI() {
+    function sizeProjectRail() {
       var railStyle = getComputedStyle(projectRail);
       var cardCount = projectRail.querySelectorAll('.side-project-card').length;
       var gap = parseFloat(railStyle.columnGap || railStyle.gap) || 20;
       var padX = (parseFloat(railStyle.paddingLeft) || 0) + (parseFloat(railStyle.paddingRight) || 0);
       var innerW = Math.max(0, projectRail.clientWidth - padX);
-      var minFitW = cardCount * 195 + Math.max(0, cardCount - 1) * gap;
+      var minCard = parseFloat(railStyle.getPropertyValue('--rail-card-min'));
+      var minFitW = cardCount * minCard + Math.max(0, cardCount - 1) * gap;
       var needsScroll = cardCount > 0 && innerW < minFitW;
+      if (needsScroll) {
+        // The trailing padding is visible until the rail reaches its end.
+        var available = innerW + parseFloat(railStyle.paddingRight);
+        var peekMin = Math.min(minCard, 215);
+        var whole = Math.max(1, Math.floor((available - peekMin / 2) / (peekMin + gap)));
+        var width = (available - whole * gap) / (whole + 0.5);
+        // On small phones leave a narrower peek to keep titles readable.
+        width = Math.max(width, Math.min(205, innerW));
+        projectRail.style.setProperty('--rail-card-width', width + 'px');
+      }
       projectRail.classList.toggle('is-overflowing', needsScroll);
+      updateProjectRailUI();
+    }
 
+    function updateProjectRailUI() {
+      var railStyle = getComputedStyle(projectRail);
       var fade = parseFloat(railStyle.getPropertyValue('--rail-fade')) || 56;
       var clientW = projectRail.clientWidth;
       var scrollW = projectRail.scrollWidth;
@@ -238,10 +281,10 @@ $(document).ready(function() {
       showProjectRailBar();
     }, { passive: true });
     if (window.ResizeObserver) {
-      new ResizeObserver(updateProjectRailUI).observe(projectRail);
+      new ResizeObserver(sizeProjectRail).observe(projectRail);
     }
-    $window.on('resize load', updateProjectRailUI);
-    updateProjectRailUI();
+    $window.on('resize load', sizeProjectRail);
+    sizeProjectRail();
   }
 
   // A phone hides and shows its toolbars as you scroll, so the height the page
@@ -314,13 +357,8 @@ $(document).ready(function() {
   });
 
   // Side project modals
-  $('.side-project-card').on('click keydown', function(e) {
-    // Don't open modal if clicking the GitHub link
-    if ($(e.target).closest('.side-project-github-link').length) return;
-    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    var index = $(this).data('project-index');
-    openProjectModal(index, this);
+  $('.side-project-open').on('click', function() {
+    openProjectModal($(this).closest('.side-project-card').data('project-index'), this);
   });
 
   // The cards sit in a horizontal, snapping scroller, which on a touch screen
@@ -342,7 +380,7 @@ $(document).ready(function() {
     if (travel > 12 || Date.now() - tap.at > 700) return;
     if ($(e.target).closest('.side-project-github-link').length) return;
     e.preventDefault();
-    openProjectModal($(this).data('project-index'), this);
+    openProjectModal($(this).data('project-index'), this.querySelector('.side-project-open'));
   });
   $('.side-project-card').on('pointercancel', function() { cardTap = null; });
 
@@ -372,6 +410,20 @@ $(document).ready(function() {
   // stays on screen; leaving Music removes the frames and stops playback.
   function initMusic(panel) {
     var track = panel.querySelector('#music-track');
+    var tab = document.querySelector('[data-ref="#hobbies-music"]');
+    // Prepare connections on intent, without mounting players on the Photos tab.
+    function warmPlayer() {
+      tab.removeEventListener('pointerenter', warmPlayer);
+      tab.removeEventListener('focus', warmPlayer);
+      ['https://www.youtube.com', 'https://i.ytimg.com'].forEach(function(origin) {
+        var hint = document.createElement('link');
+        hint.rel = 'preconnect';
+        hint.href = origin;
+        document.head.appendChild(hint);
+      });
+    }
+    tab.addEventListener('pointerenter', warmPlayer);
+    tab.addEventListener('focus', warmPlayer);
     var templates = Array.from(panel.querySelectorAll('template[data-instrument]'));
     var filters = panel.querySelectorAll('.music-filters button');
     var arrows = panel.querySelectorAll('.strip-arrow');
@@ -413,20 +465,6 @@ $(document).ready(function() {
       });
       animation.onfinish = function() {
         outgoing.remove();
-    var tab = document.querySelector('[data-ref="#hobbies-music"]');
-    // Prepare connections on intent, without mounting players on the Photos tab.
-    function warmPlayer() {
-      tab.removeEventListener('pointerenter', warmPlayer);
-      tab.removeEventListener('focus', warmPlayer);
-      ['https://www.youtube.com', 'https://i.ytimg.com'].forEach(function(origin) {
-        var hint = document.createElement('link');
-        hint.rel = 'preconnect';
-        hint.href = origin;
-        document.head.appendChild(hint);
-      });
-    }
-    tab.addEventListener('pointerenter', warmPlayer);
-    tab.addEventListener('focus', warmPlayer);
         this.cancel();
         animation = null;
       };
@@ -508,6 +546,17 @@ $(document).ready(function() {
       track.appendChild(slide);
     });
 
+    // Keep keyboard navigation inside the visible part of the looping strip.
+    var visibleSlides = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        entry.target.tabIndex = entry.intersectionRatio >= 0.5 ? 0 : -1;
+      });
+    }, { root: track, threshold: 0.5 });
+    Array.from(track.children).forEach(function(slide) {
+      slide.tabIndex = -1;
+      visibleSlides.observe(slide);
+    });
+
     var $track = $(track);
     // Recycle offscreen slides while keeping the visible photos in place.
     // The original elements retain their lightbox and map listeners.
@@ -549,17 +598,6 @@ $(document).ready(function() {
     var showPhotosLabel = $('#photos-toggle').text();
     $('#photos-toggle').on('click', function() {
       var archive = document.getElementById('photo-archive');
-    // Keep keyboard navigation inside the visible part of the looping strip.
-    var visibleSlides = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        entry.target.tabIndex = entry.intersectionRatio >= 0.5 ? 0 : -1;
-      });
-    }, { root: track, threshold: 0.5 });
-    Array.from(track.children).forEach(function(slide) {
-      slide.tabIndex = -1;
-      visibleSlides.observe(slide);
-    });
-
       var opening = document.getElementById('hobbies-photos').classList.toggle('archive-open');
       archive.inert = !opening;
       document.querySelector('.strip-fold').inert = opening;

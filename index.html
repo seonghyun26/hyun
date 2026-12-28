@@ -93,16 +93,9 @@ title: Home
            prevents the jump, so the id is never navigated to in practice - but it
            makes the fragment real, for a link checker and for a reader whose JS
            did not run, who lands on the card itself. -->
-      <div class="side-project-card" id="side-project-{{ project.title | slugify }}" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="side-project-modal-{{ forloop.index0 }}" aria-label="Open {{ project.title | escape }}" data-project-index="{{ forloop.index0 }}" data-project-title="{{ project.title | escape }}" data-project-slug="{{ project.title | slugify }}">
-        <div class="side-project-card-image">
-          {% if project.thumbnail %}
-            <img src="{{ project.thumbnail | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
-          {% else %}
-            <div class="side-project-placeholder">
-              <span>{{ project.title }}</span>
-            </div>
-          {% endif %}
-        </div>
+      <div class="side-project-card" id="side-project-{{ project.title | slugify }}" data-project-index="{{ forloop.index0 }}" data-project-title="{{ project.title | escape }}" data-project-slug="{{ project.title | slugify }}">
+        <button type="button" class="side-project-open" aria-haspopup="dialog" aria-controls="side-project-modal-{{ forloop.index0 }}" aria-label="Open {{ project.title | escape }}"></button>
+        {% include project-image.html %}
         <div class="side-project-card-footer">
           <div class="side-project-card-info">
             <div class="side-project-card-title">{{ project.title }}</div>
@@ -155,7 +148,8 @@ title: Home
             {% if project.include %}
               {% capture md_content %}{% include_relative {{ project.include }} %}{% endcapture %}
               {{ md_content | markdownify }}
-            {% elsif project.description %}
+            {% else %}
+              {% include project-image.html hero=true %}
               {{ project.description }}
             {% endif %}
           </div>

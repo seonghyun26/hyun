@@ -1,0 +1,9 @@
+<div class="side-project-card-image project-image-{{ project.title | slugify }}{% if include.hero %} project-hero{% endif %}">
+  {% if project.thumbnail %}
+    <img src="{{ project.thumbnail | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
+  {% else %}
+    <div class="side-project-placeholder">
+      <span>{{ project.title }}</span>
+    </div>
+  {% endif %}
+</div>
