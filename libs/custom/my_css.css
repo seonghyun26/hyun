@@ -1200,23 +1200,15 @@ html[data-theme="dark"] .photo-land {
   font-weight: 400;
   text-transform: none;
   letter-spacing: normal;
-}
-
-#photos-toggle {
   transition: color .15s ease;
 }
 
 #photos-toggle:hover,
-#photos-toggle:focus-visible {
-  color: var(--accent);
-  text-decoration: none;
-}
-
+#photos-toggle:focus-visible,
 #photo-archive .photos-more:hover,
 #photo-archive .photos-more:focus-visible {
-  color: rgba(0, 0, 0, 0.45);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .photos-more:focus-visible {

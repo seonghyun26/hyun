@@ -549,6 +549,17 @@ $(document).ready(function() {
     var showPhotosLabel = $('#photos-toggle').text();
     $('#photos-toggle').on('click', function() {
       var archive = document.getElementById('photo-archive');
+    // Keep keyboard navigation inside the visible part of the looping strip.
+    var visibleSlides = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        entry.target.tabIndex = entry.intersectionRatio >= 0.5 ? 0 : -1;
+      });
+    }, { root: track, threshold: 0.5 });
+    Array.from(track.children).forEach(function(slide) {
+      slide.tabIndex = -1;
+      visibleSlides.observe(slide);
+    });
+
       var opening = document.getElementById('hobbies-photos').classList.toggle('archive-open');
       archive.inert = !opening;
       document.querySelector('.strip-fold').inert = opening;
@@ -560,16 +571,29 @@ $(document).ready(function() {
     var mapObserver = new IntersectionObserver(function(entries) {
       if (!entries[0].isIntersecting) return;
       mapObserver.disconnect();
-      import('./photo-map.js').then(function(module) {
+      loadPhotoMap('./photo-map.js');
+    });
+    function loadPhotoMap(url) {
+      import(url).then(function(module) {
         return module.createMap(mapElement, allPhotos, function(index, trigger) {
           photoItems = allPhotos;
           showPhoto(index);
           photoTrigger = trigger;
         });
-      }).catch(function() {
-        mapElement.textContent = 'The photo map could not load.';
+      }).catch(function(error) {
+        console.error('Photo map failed to load', error);
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Retry map';
+        retry.onclick = function() {
+          // A failed module import can be cached for the lifetime of the page.
+          if (mapElement.classList.contains('leaflet-container')) return location.reload();
+          mapElement.replaceChildren();
+          loadPhotoMap('./photo-map.js?retry=' + Date.now());
+        };
+        mapElement.replaceChildren('The photo map could not load. ', retry);
       });
-    });
+    }
     mapObserver.observe(mapElement);
   }
 
