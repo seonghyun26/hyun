@@ -1,6 +1,14 @@
 <div class="side-project-card-image project-image-{{ project.title | slugify }}{% if include.hero %} project-hero{% endif %}">
   {% if project.thumbnail %}
+    {% if project.thumbnail_dark %}
+      <img class="project-dark-image" src="{{ project.thumbnail_dark | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
+    {% endif %}
     <img src="{{ project.thumbnail | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
+    {% if project.agents %}
+      <div class="cognate-agents" aria-hidden="true" style="--agents: url('{{ project.agents | relative_url }}')">
+        <span></span><span></span><span></span>
+      </div>
+    {% endif %}
   {% else %}
     <div class="side-project-placeholder">
       <span>{{ project.title }}</span>

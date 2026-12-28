@@ -1,6 +1,14 @@
 # Ordered newest-first; the template also sorts by `date` descending.
 # `date`: the day the project was first registered here (YYYY-MM-DD).
 projects:
+  - title: "Cognate"
+    subtitle: "Agent system for in silico tools"
+    date: "2026-12-28"
+    agents: "/projects/cognate/agents.webp"
+    thumbnail: "/projects/cognate/light-scene.webp"
+    thumbnail_dark: "/projects/cognate/dark-scene.webp"
+    selected: y
+
   - title: "Atlas Log"
     subtitle: "Recording travel experiences across the globe"
     date: "2026-09-28"
