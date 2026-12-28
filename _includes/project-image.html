@@ -6,6 +6,14 @@
       <img class="project-dark-image" src="{{ project.thumbnail_dark | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
     {% endif %}
     <img src="{{ project.thumbnail | prepend: site.baseurl }}" alt="{{ project.title | escape }} preview" loading="lazy" />
+    {% if project.structure %}
+      {% unless include.hero %}
+      <div class="amd-ngl" data-structure="{{ project.structure | relative_url }}" aria-hidden="true"></div>
+      {% endunless %}
+      <div class="amd-bubbles" aria-hidden="true">
+        {% for bubble in (1..8) %}<span></span>{% endfor %}
+      </div>
+    {% endif %}
     {% if project.agents %}
       <div class="cognate-agents" aria-hidden="true" style="--agents: url('{{ project.agents | relative_url }}')">
         <span></span><span></span><span></span>

@@ -332,12 +332,15 @@ $(document).ready(function() {
     lockPageScroll();
     projectTrigger = trigger;
     $modal.addClass('open').attr('aria-hidden', 'false');
+    // Move the live canvas, preserving the same WebGL context and animation.
+    $modal.find('.project-hero .amd-bubbles').before($('.side-project-card .amd-ngl'));
     $modal.find('.side-project-modal-body').scrollTop(0);
     $modal.find('.side-project-modal-close')[0].focus({ preventScroll: true });
   }
 
   function closeProjectModal() {
     if (!$('.side-project-modal.open').length) return;
+    $('.side-project-card .amd-bubbles').before($('.side-project-modal.open .amd-ngl'));
     $('.side-project-modal.open').removeClass('open').attr('aria-hidden', 'true');
     unlockPageScroll();
     if (projectTrigger) projectTrigger.focus({ preventScroll: true });

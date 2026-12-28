@@ -30,5 +30,6 @@ projects:
     date: "2026-03-25"
     include: "_projects/amd/index.md"
     code: "https://github.com/seonghyun26/amd"
-    thumbnail: "/projects/amd/preview.png"
+    thumbnail: "/projects/amd/chignolin.svg"
+    structure: "/projects/amd/chignolin-1UAO.pdb"
     selected: y

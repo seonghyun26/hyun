@@ -1,6 +1,6 @@
-**AMD** is a localhost web application for running GROMACS + PLUMED molecular dynamics simulations through a browser GUI. Configure parameters, visualize molecules, launch simulations, and analyze results — all without touching the command line. Runs locally on your machine via Docker.
+**AMD** lets you set up, run, and analyze GROMACS and PLUMED simulations in your browser. It runs locally with Docker.
 
----
+{% include project-image.html hero=true %}
 
 ## 1. Log In
 

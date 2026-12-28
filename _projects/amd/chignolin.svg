@@ -1,0 +1,455 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 17">
+<title>Chignolin, gentle opening and closing of the hairpin</title>
+<!-- 1UAO all atoms projected along Thr6 CA–C. Illustrative torsion, not an MD trajectory. -->
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .arm { animation: flex 9s ease-in-out infinite; transform-origin: 0 0; }
+  @keyframes flex { 0%,100% {transform:rotate(0deg)} 50% {transform:rotate(var(--turn))} }
+}
+</style>
+<defs>
+<radialGradient id="H" cx=".3" cy=".23" r=".84"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#eef1f4"/><stop offset="1" stop-color="#a7b7c2"/></radialGradient><linearGradient id="bH" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#eef1f4"/><stop offset="1" stop-color="#a7b7c2"/></linearGradient>
+<radialGradient id="C" cx=".3" cy=".23" r=".84"><stop offset="0" stop-color="#e2ecf0"/><stop offset=".52" stop-color="#8da4b9"/><stop offset="1" stop-color="#516982"/></radialGradient><linearGradient id="bC" x2="0" y2="1"><stop offset="0" stop-color="#e2ecf0"/><stop offset=".52" stop-color="#8da4b9"/><stop offset="1" stop-color="#516982"/></linearGradient>
+<radialGradient id="O" cx=".3" cy=".23" r=".84"><stop offset="0" stop-color="#ffdac7"/><stop offset=".52" stop-color="#fa6b61"/><stop offset="1" stop-color="#c43840"/></radialGradient><linearGradient id="bO" x2="0" y2="1"><stop offset="0" stop-color="#ffdac7"/><stop offset=".52" stop-color="#fa6b61"/><stop offset="1" stop-color="#c43840"/></linearGradient>
+<radialGradient id="N" cx=".3" cy=".23" r=".84"><stop offset="0" stop-color="#dbeaff"/><stop offset=".52" stop-color="#648eed"/><stop offset="1" stop-color="#3855bb"/></radialGradient><linearGradient id="bN" x2="0" y2="1"><stop offset="0" stop-color="#dbeaff"/><stop offset=".52" stop-color="#648eed"/><stop offset="1" stop-color="#3855bb"/></linearGradient>
+<linearGradient id="n-arm" x2="0" y2="1">
+  <stop stop-color="#754bde"/><stop offset=".25" stop-color="#405cf0"/>
+  <stop offset=".5" stop-color="#138fea"/><stop offset=".75" stop-color="#00bdcb"/>
+  <stop offset="1" stop-color="#16bb87"/>
+</linearGradient>
+<linearGradient id="c-arm" x2="0" y2="1">
+  <stop stop-color="#e93650"/><stop offset=".2" stop-color="#fa632f"/>
+  <stop offset=".4" stop-color="#ff9d22"/><stop offset=".6" stop-color="#e5ce25"/>
+  <stop offset=".8" stop-color="#77c93d"/><stop offset="1" stop-color="#16bb87"/>
+</linearGradient>
+</defs>
+<g fill="none" stroke="#b9e4ef" stroke-width=".045">
+  <circle cx="2.2" cy="5" r=".18"/><circle cx="2.7" cy="4.4" r=".085"/>
+  <circle cx="16.3" cy="10" r=".23"/><circle cx="17" cy="9.1" r=".105"/>
+</g>
+<g transform="translate(12 13.8)">
+<g class="arm" style="--turn:-7deg">
+<path d="M-4.48 -10.77 C-3 -6 -4 -5 -4.79 -1.6 Q-4.9 1 0 0" fill="none" stroke="url(#n-arm)" stroke-width=".93" stroke-linecap="round"/>
+<rect transform="translate(-1.990 0.821) rotate(76.63)" width="0.211" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="-1.944" cy="1.013" r=".17" fill="url(#O)"/>
+<rect transform="translate(-2.035 0.629) rotate(76.63)" width="0.211" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.777 0.313) rotate(-156.35)" width="0.388" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-4.120" cy="0.163" r=".17" fill="url(#H)"/>
+<rect transform="translate(-2.735 0.546) rotate(6.78)" width="0.718" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.035 0.629) rotate(-15.10)" width="0.510" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.035" cy="0.629" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.434 0.463) rotate(-156.35)" width="0.388" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.434 0.463) rotate(6.78)" width="0.718" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.556 0.500) rotate(-15.10)" width="0.510" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-3.434 0.463) rotate(109.10)" width="0.511" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.417 -0.072) rotate(91.82)" width="0.549" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.434" cy="0.463" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.597 0.932) rotate(109.10)" width="0.511" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-1.077" cy="0.371" r=".17" fill="url(#O)"/>
+<circle cx="-3.759" cy="1.401" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.400 -0.606) rotate(91.82)" width="0.549" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.813 -0.949) rotate(-140.25)" width="0.550" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-2.935 -0.877) rotate(-30.16)" width="0.553" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.400 -0.606) rotate(-140.25)" width="0.550" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.400 -0.606) rotate(-30.16)" width="0.553" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.225" cy="-1.292" r=".17" fill="url(#H)"/>
+<circle cx="-2.469" cy="-1.148" r=".17" fill="url(#H)"/>
+<circle cx="-3.400" cy="-0.606" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.460 -0.271) rotate(-79.92)" width="0.354" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.591 -0.839) rotate(111.85)" width="0.498" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(1.232 -1.444) rotate(-18.78)" width="0.500" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.697 -4.137) rotate(-173.68)" width="0.577" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-2.741 -3.644) rotate(47.34)" width="0.599" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="0.411" cy="-0.389" r=".17" fill="url(#H)"/>
+<circle cx="1.692" cy="-1.601" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.772 -1.288) rotate(111.85)" width="0.498" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.772 -1.288) rotate(-18.78)" width="0.500" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.257" cy="-4.199" r=".17" fill="url(#O)"/>
+<rect transform="translate(0.402 -1.678) rotate(-133.48)" width="0.551" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.137 -4.075) rotate(-173.68)" width="0.577" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.772 -1.288) rotate(-133.48)" width="0.551" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.137 -4.075) rotate(47.34)" width="0.599" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.344" cy="-3.214" r=".17" fill="url(#O)"/>
+<rect transform="translate(-3.520 0.063) rotate(-79.92)" width="0.354" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.032" cy="-2.068" r=".17" fill="url(#H)"/>
+<circle cx="0.772" cy="-1.288" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.920 -4.566) rotate(113.91)" width="0.552" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.899 -1.150) rotate(-132.83)" width="0.202" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.137" cy="-4.075" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.851 0.488) rotate(127.94)" width="0.553" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.520 0.063) rotate(127.94)" width="0.553" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.520 0.063) rotate(18.45)" width="0.742" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.182" cy="0.913" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.790 -0.425) rotate(61.06)" width="0.573" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.520" cy="0.063" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.695 -5.559) rotate(-89.24)" width="0.515" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-2.829 0.294) rotate(18.45)" width="0.742" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.702 -5.058) rotate(113.91)" width="0.552" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.964 1.103) rotate(73.14)" width="0.619" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-2.139 0.524) rotate(73.14)" width="0.619" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.688" cy="-6.060" r=".17" fill="url(#H)"/>
+<rect transform="translate(-2.702 -5.058) rotate(-89.24)" width="0.515" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.027 -1.012) rotate(-132.83)" width="0.202" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.139 0.524) rotate(-49.06)" width="0.611" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-1.788" cy="1.682" r=".17" fill="url(#O)"/>
+<rect transform="translate(-2.702 -5.058) rotate(14.87)" width="0.526" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.060 -0.914) rotate(61.06)" width="0.573" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="-2.139" cy="0.524" r=".17" fill="url(#C)"/>
+<rect transform="translate(-4.165 -1.372) rotate(-102.85)" width="0.483" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-1.748 0.073) rotate(-49.06)" width="0.611" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-2.207 -4.926) rotate(14.87)" width="0.526" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.060 -0.914) rotate(-102.85)" width="0.483" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.193 -5.025) rotate(-3.85)" width="0.507" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.702" cy="-5.058" r=".17" fill="url(#C)"/>
+<rect transform="translate(1.027 -1.012) rotate(21.92)" width="0.549" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.269" cy="-1.829" r=".17" fill="url(#H)"/>
+<rect transform="translate(-1.356 -0.378) rotate(-108.35)" width="0.502" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(1.524 -0.812) rotate(21.92)" width="0.549" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-1.510 -0.841) rotate(-108.35)" width="0.502" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.514 -0.506) rotate(-44.56)" width="0.735" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.356 -0.378) rotate(15.59)" width="0.718" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(1.027 -1.012) rotate(-95.59)" width="0.622" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.126 0.493) rotate(75.69)" width="0.523" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="1.027" cy="-1.012" r=".17" fill="url(#C)"/>
+<circle cx="-4.060" cy="-0.914" r=".17" fill="url(#N)"/>
+<rect transform="translate(-6.013 -3.524) rotate(-82.08)" width="0.083" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-1.712" cy="-4.795" r=".17" fill="url(#H)"/>
+<circle cx="-1.356" cy="-0.378" r=".17" fill="url(#N)"/>
+<rect transform="translate(-4.153 -0.734) rotate(-62.87)" width="0.217" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="-6.004" cy="-3.592" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.000 -0.000) rotate(-44.56)" width="0.735" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.678 -0.189) rotate(15.59)" width="0.718" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-1.663" cy="-1.305" r=".17" fill="url(#H)"/>
+<circle cx="2.021" cy="-0.612" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.000 -0.000) rotate(75.69)" width="0.523" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.252" cy="0.986" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.968 -1.617) rotate(-95.59)" width="0.622" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-3.685 -4.992) rotate(-3.85)" width="0.507" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.185 -5.080) rotate(-169.95)" width="0.522" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(1.316 -2.470) rotate(-31.29)" width="0.491" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.066 -11.704) rotate(-145.91)" width="0.420" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.909 -2.222) rotate(-31.29)" width="0.491" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-3.685 -4.992) rotate(-169.95)" width="0.522" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.442 -11.133) rotate(50.09)" width="0.462" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-4.685" cy="-5.169" r=".17" fill="url(#H)"/>
+<circle cx="0.000" cy="-0.000" r=".17" fill="url(#C)"/>
+<circle cx="-4.402" cy="-11.932" r=".17" fill="url(#H)"/>
+<rect transform="translate(-7.186 -2.083) rotate(120.28)" width="0.327" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-6.023 -3.456) rotate(-82.08)" width="0.083" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="1.724" cy="-2.717" r=".17" fill="url(#H)"/>
+<circle cx="-7.343" cy="-1.813" r=".17" fill="url(#H)"/>
+<rect transform="translate(-4.245 -0.553) rotate(-62.87)" width="0.217" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.155" cy="-10.789" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.730 -11.477) rotate(-145.91)" width="0.420" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.685 -4.992) rotate(86.43)" width="0.707" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.909" cy="-2.222" r=".17" fill="url(#O)"/>
+<rect transform="translate(-3.730 -11.477) rotate(50.09)" width="0.462" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.507 -5.511) rotate(108.87)" width="0.563" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.685" cy="-4.992" r=".17" fill="url(#C)"/>
+<rect transform="translate(-6.525 -2.904) rotate(-47.64)" width="0.760" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-5.373 -3.200) rotate(-158.53)" width="0.713" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-6.023 -3.456) rotate(-104.77)" width="0.492" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.730 -11.477) rotate(-49.40)" width="0.489" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-7.028 -2.353) rotate(120.28)" width="0.327" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.642 -4.300) rotate(86.43)" width="0.707" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.245 -0.553) rotate(76.97)" width="0.592" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-7.028 -2.353) rotate(-47.64)" width="0.760" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-6.023" cy="-3.456" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.730 -11.477) rotate(136.90)" width="0.529" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="-3.730" cy="-11.477" r=".17" fill="url(#N)"/>
+<rect transform="translate(-4.723 -2.944) rotate(-158.53)" width="0.713" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.421 -11.838) rotate(-49.40)" width="0.489" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.519 -1.079) rotate(62.52)" width="0.607" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-6.145 -3.918) rotate(-104.77)" width="0.492" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.598 -3.608) rotate(149.46)" width="0.667" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.115 0.010) rotate(76.97)" width="0.592" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="-4.245" cy="-0.553" r=".17" fill="url(#C)"/>
+<rect transform="translate(-4.161 -3.276) rotate(149.46)" width="0.667" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.329 -6.031) rotate(108.87)" width="0.563" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.598 -3.608) rotate(21.63)" width="0.589" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-7.028 -2.353) rotate(-152.67)" width="0.494" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-6.658 -1.877) rotate(-127.88)" width="0.617" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.723 -2.944) rotate(92.96)" width="0.685" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.064 -3.396) rotate(21.63)" width="0.589" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-2.902 -6.268) rotate(-29.05)" width="0.503" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-3.598" cy="-3.608" r=".17" fill="url(#C)"/>
+<circle cx="-7.028" cy="-2.353" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.329 -6.031) rotate(-29.05)" width="0.503" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-7.454 -2.574) rotate(-152.67)" width="0.494" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-3.112" cy="-12.198" r=".17" fill="url(#H)"/>
+<circle cx="-4.723" cy="-2.944" r=".17" fill="url(#N)"/>
+<circle cx="-6.267" cy="-4.381" r=".17" fill="url(#H)"/>
+<circle cx="-3.984" cy="0.573" r=".17" fill="url(#O)"/>
+<rect transform="translate(-4.792 -1.605) rotate(62.52)" width="0.607" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.106 -11.125) rotate(136.90)" width="0.529" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.985 -10.674) rotate(168.83)" width="0.527" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.757 -2.275) rotate(92.96)" width="0.685" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.475" cy="-6.506" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.742 -6.168) rotate(18.41)" width="0.448" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="-3.329" cy="-6.031" r=".17" fill="url(#N)"/>
+<rect transform="translate(-4.482 -10.773) rotate(168.83)" width="0.527" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.267 -9.294) rotate(16.97)" width="0.558" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="-2.530" cy="-3.184" r=".17" fill="url(#O)"/>
+<circle cx="-5.489" cy="-10.575" r=".17" fill="url(#H)"/>
+<rect transform="translate(-6.287 -1.401) rotate(-127.88)" width="0.617" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.792 -1.605) rotate(172.24)" width="0.769" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-7.881" cy="-2.794" r=".17" fill="url(#H)"/>
+<rect transform="translate(-6.424 -0.888) rotate(104.88)" width="0.546" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.482 -10.773) rotate(62.27)" width="0.760" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.747" cy="-9.135" r=".17" fill="url(#O)"/>
+<rect transform="translate(-5.540 -1.503) rotate(172.24)" width="0.769" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-6.287 -1.401) rotate(104.88)" width="0.546" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.788 -9.452) rotate(16.97)" width="0.558" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.792 -1.605) rotate(2.14)" width="0.284" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.482 -10.773) rotate(-92.60)" width="0.326" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.457 -0.358) rotate(-141.95)" width="0.594" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-4.135 -10.113) rotate(62.27)" width="0.760" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.914 -0.715) rotate(-141.96)" width="0.426" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="-4.792" cy="-1.605" r=".17" fill="url(#C)"/>
+<circle cx="-4.482" cy="-10.773" r=".17" fill="url(#C)"/>
+<circle cx="-6.560" cy="-0.374" r=".17" fill="url(#H)"/>
+<rect transform="translate(-4.154 -6.305) rotate(18.41)" width="0.448" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-6.287 -1.401) rotate(-133.22)" width="0.190" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-6.287" cy="-1.401" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.788 -9.452) rotate(126.27)" width="0.494" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.154 -6.305) rotate(151.49)" width="0.619" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.788" cy="-9.452" r=".17" fill="url(#C)"/>
+<rect transform="translate(-4.685 -6.017) rotate(151.49)" width="0.619" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-4.496 -11.085) rotate(-92.60)" width="0.326" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.522 -1.595) rotate(2.14)" width="0.284" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-0.914" cy="-0.715" r=".17" fill="url(#N)"/>
+<rect transform="translate(-0.914 -0.715) rotate(-149.04)" width="0.052" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.940 -6.841) rotate(111.73)" width="0.591" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.154" cy="-6.305" r=".17" fill="url(#C)"/>
+<circle cx="-5.216" cy="-5.728" r=".17" fill="url(#O)"/>
+<rect transform="translate(-4.072 -9.065) rotate(126.27)" width="0.494" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-6.408 -1.530) rotate(-133.22)" width="0.190" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-4.510" cy="-11.397" r=".17" fill="url(#H)"/>
+<circle cx="-4.252" cy="-1.585" r=".17" fill="url(#H)"/>
+<rect transform="translate(-4.356 -8.678) rotate(64.21)" width="0.737" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-4.356 -8.678) rotate(-161.89)" width="0.455" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-3.727 -7.377) rotate(111.73)" width="0.591" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.041 -8.027) rotate(64.21)" width="0.737" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.356" cy="-8.678" r=".17" fill="url(#N)"/>
+<rect transform="translate(-4.775 -8.815) rotate(-161.89)" width="0.455" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-6.528" cy="-1.658" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.189 -7.428) rotate(-5.43)" width="0.554" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.727 -7.377) rotate(-5.43)" width="0.554" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.652" cy="-7.479" r=".17" fill="url(#H)"/>
+<circle cx="-3.727" cy="-7.377" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.727 -7.377) rotate(137.77)" width="0.317" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-5.194" cy="-8.952" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.951 -7.173) rotate(137.77)" width="0.317" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.716 -4.460) rotate(-179.09)" width="0.505" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-5.207" cy="-4.468" r=".17" fill="url(#H)"/>
+<rect transform="translate(-4.176 -6.969) rotate(174.67)" width="0.554" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.714 -6.919) rotate(174.67)" width="0.554" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-4.226 -4.452) rotate(-179.09)" width="0.505" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.176 -6.969) rotate(64.24)" width="0.745" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.176 -6.969) rotate(-68.27)" width="0.422" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.883 -5.052) rotate(119.71)" width="0.705" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.226 -4.452) rotate(64.20)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.859 -6.311) rotate(64.24)" width="0.745" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.176" cy="-6.969" r=".17" fill="url(#C)"/>
+<circle cx="-5.252" cy="-6.868" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.541 -5.652) rotate(119.71)" width="0.705" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.900 -2.770) rotate(119.62)" width="0.547" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-3.931 -3.843) rotate(64.20)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-4.226" cy="-4.452" r=".17" fill="url(#C)"/>
+<rect transform="translate(-3.637 -3.234) rotate(119.62)" width="0.547" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.541 -5.652) rotate(0.82)" width="0.650" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-4.025 -7.348) rotate(-68.27)" width="0.422" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-4.164" cy="-2.307" r=".17" fill="url(#H)"/>
+<rect transform="translate(-3.637 -3.234) rotate(0.92)" width="0.651" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.541" cy="-5.652" r=".17" fill="url(#C)"/>
+<circle cx="-3.637" cy="-3.234" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.905 -5.643) rotate(0.82)" width="0.650" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.000 -3.224) rotate(0.92)" width="0.651" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.874" cy="-7.727" r=".17" fill="url(#H)"/>
+<rect transform="translate(-2.269 -5.634) rotate(-60.33)" width="0.546" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.269 -5.634) rotate(64.25)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.006 -6.097) rotate(-60.33)" width="0.546" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-2.042 -1.659) rotate(126.29)" width="0.451" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-2.022 -3.814) rotate(119.61)" width="0.705" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.364 -3.213) rotate(64.21)" width="0.681" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.975 -5.024) rotate(64.25)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.681 -4.415) rotate(119.61)" width="0.705" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.269" cy="-5.634" r=".17" fill="url(#C)"/>
+<rect transform="translate(-1.783 -2.012) rotate(126.29)" width="0.451" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="-2.301" cy="-1.307" r=".17" fill="url(#H)"/>
+<rect transform="translate(-2.073 -2.613) rotate(64.21)" width="0.681" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="-2.364" cy="-3.213" r=".17" fill="url(#C)"/>
+<rect transform="translate(-1.681 -4.415) rotate(0.85)" width="0.505" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-1.742" cy="-6.559" r=".17" fill="url(#H)"/>
+<circle cx="-1.681" cy="-4.415" r=".17" fill="url(#C)"/>
+<rect transform="translate(-1.190 -4.407) rotate(0.85)" width="0.505" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-1.783" cy="-2.012" r=".17" fill="url(#O)"/>
+<circle cx="-0.699" cy="-4.400" r=".17" fill="url(#H)"/>
+</g>
+<g class="arm" style="--turn:7deg">
+<path d="M0 0 C-2 -1 1 -3 .32 -7.85 L.96 -7.95" fill="none" stroke="url(#c-arm)" stroke-width=".93" stroke-linecap="round"/>
+<rect transform="translate(0.580 -7.968) rotate(-177.25)" width="0.397" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="0.197" cy="-7.986" r=".17" fill="url(#H)"/>
+<rect transform="translate(1.510 -9.755) rotate(-118.75)" width="0.613" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(0.962 -7.949) rotate(-177.25)" width="0.397" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.281 -7.521) rotate(53.36)" width="0.547" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(1.798 -9.230) rotate(-118.75)" width="0.613" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.380 -8.590) rotate(-56.89)" width="0.778" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.962 -7.949) rotate(53.36)" width="0.547" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.798 -9.230) rotate(4.39)" width="0.617" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.962 -7.949) rotate(-56.89)" width="0.778" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="1.221" cy="-10.280" r=".17" fill="url(#O)"/>
+<rect transform="translate(2.399 -9.184) rotate(4.39)" width="0.617" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="1.599" cy="-7.093" r=".17" fill="url(#H)"/>
+<circle cx="1.798" cy="-9.230" r=".17" fill="url(#C)"/>
+<circle cx="0.962" cy="-7.949" r=".17" fill="url(#C)"/>
+<rect transform="translate(0.643 -7.892) rotate(-10.12)" width="0.339" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="3.001" cy="-9.137" r=".17" fill="url(#O)"/>
+<rect transform="translate(0.323 -7.835) rotate(-10.12)" width="0.339" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(0.323 -7.835) rotate(168.80)" width="0.503" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-0.157 -7.740) rotate(168.80)" width="0.503" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.681 -7.910) rotate(168.18)" width="0.380" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="0.323" cy="-7.835" r=".17" fill="url(#N)"/>
+<circle cx="-0.637" cy="-7.645" r=".17" fill="url(#H)"/>
+<rect transform="translate(1.038 -7.985) rotate(168.18)" width="0.380" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.634 -8.102) rotate(-11.17)" width="0.621" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-0.000 -0.000) rotate(-141.95)" width="0.594" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.000 -0.000) rotate(38.43)" width="0.532" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.038 -7.985) rotate(-11.17)" width="0.621" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.238 -0.969) rotate(-141.96)" width="0.426" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-0.000" cy="-0.000" r=".17" fill="url(#C)"/>
+<circle cx="-1.563" cy="-1.223" r=".17" fill="url(#H)"/>
+<circle cx="2.229" cy="-8.220" r=".17" fill="url(#O)"/>
+<circle cx="1.038" cy="-7.985" r=".17" fill="url(#C)"/>
+<rect transform="translate(0.406 0.322) rotate(38.43)" width="0.532" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(0.682 -7.919) rotate(-10.40)" width="0.377" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.040 -5.413) rotate(176.88)" width="0.362" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="0.812" cy="0.644" r=".17" fill="url(#O)"/>
+<circle cx="-0.387" cy="-5.394" r=".17" fill="url(#O)"/>
+<rect transform="translate(2.797 -2.720) rotate(12.40)" width="0.491" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(2.332 -2.822) rotate(12.40)" width="0.491" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(0.325 -7.854) rotate(-10.40)" width="0.377" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.310 -3.027) rotate(-173.29)" width="0.260" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="3.263" cy="-2.618" r=".17" fill="url(#H)"/>
+<circle cx="-0.554" cy="-3.056" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.279 -3.354) rotate(84.31)" width="0.548" height=".34" y="-.17" fill="url(#bO)"/>
+<rect transform="translate(-0.209 -7.867) rotate(-178.65)" width="0.549" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.307 -5.432) rotate(176.88)" width="0.362" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="2.332" cy="-2.822" r=".17" fill="url(#O)"/>
+<rect transform="translate(0.325 -7.854) rotate(-178.65)" width="0.549" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.744" cy="-7.879" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.518 -7.210) rotate(-106.70)" width="0.686" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.066 -2.998) rotate(-173.29)" width="0.260" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-0.946 -0.735) rotate(-149.04)" width="0.052" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.325 -7.854) rotate(-70.23)" width="0.632" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(2.452 -4.330) rotate(-63.11)" width="0.513" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.307 -5.432) rotate(-70.43)" width="0.616" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.325" cy="-7.854" r=".17" fill="url(#C)"/>
+<rect transform="translate(2.226 -3.885) rotate(84.31)" width="0.548" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.528 -4.792) rotate(-109.04)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.307" cy="-5.432" r=".17" fill="url(#C)"/>
+<circle cx="2.677" cy="-4.775" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.226 -3.885) rotate(-63.11)" width="0.513" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.711 -6.567) rotate(-106.70)" width="0.686" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-0.066 -2.998) rotate(-54.74)" width="0.720" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(0.509 -5.999) rotate(-70.43)" width="0.616" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-0.097 -2.454) rotate(-86.72)" width="0.559" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(1.488 -4.018) rotate(10.23)" width="0.764" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.979 -0.754) rotate(-172.44)" width="0.532" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.979 -0.754) rotate(68.04)" width="0.515" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.749 -4.151) rotate(-109.04)" width="0.691" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.066" cy="-2.998" r=".17" fill="url(#N)"/>
+<rect transform="translate(0.534 -8.436) rotate(-70.23)" width="0.632" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.979 -0.754) rotate(-53.64)" width="0.731" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.342 -3.575) rotate(-54.74)" width="0.720" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.438 -9.450) rotate(-125.22)" width="0.543" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(1.262 -9.136) rotate(-12.90)" width="0.546" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.749 -4.151) rotate(10.23)" width="0.764" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.492 -0.823) rotate(-172.44)" width="0.532" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(0.711 -6.567) rotate(-0.64)" width="0.293" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="2.226" cy="-3.885" r=".17" fill="url(#C)"/>
+<rect transform="translate(0.743 -9.018) rotate(-125.22)" width="0.543" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.743 -9.018) rotate(-12.90)" width="0.546" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.979" cy="-0.754" r=".17" fill="url(#C)"/>
+<rect transform="translate(-0.791 -0.289) rotate(68.04)" width="0.515" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(2.226 -3.885) rotate(27.86)" width="0.424" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.128 -1.910) rotate(-86.72)" width="0.559" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.711" cy="-6.567" r=".17" fill="url(#N)"/>
+<rect transform="translate(-0.554 -1.332) rotate(-53.64)" width="0.731" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.133" cy="-9.881" r=".17" fill="url(#H)"/>
+<circle cx="1.781" cy="-9.255" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.749 -4.151) rotate(-138.29)" width="0.102" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.749" cy="-4.151" r=".17" fill="url(#C)"/>
+<circle cx="-2.006" cy="-0.891" r=".17" fill="url(#H)"/>
+<circle cx="0.743" cy="-9.018" r=".17" fill="url(#C)"/>
+<rect transform="translate(0.990 -6.570) rotate(-0.64)" width="0.293" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-0.604" cy="0.176" r=".17" fill="url(#H)"/>
+<rect transform="translate(0.743 -9.018) rotate(115.54)" width="0.225" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.128 -1.910) rotate(8.67)" width="0.316" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.128" cy="-1.910" r=".17" fill="url(#C)"/>
+<rect transform="translate(2.588 -3.693) rotate(27.86)" width="0.424" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.683 -4.210) rotate(-138.29)" width="0.102" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(3.441 -3.311) rotate(21.32)" width="0.541" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="1.269" cy="-6.573" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.950 -3.502) rotate(21.32)" width="0.541" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.170 -1.864) rotate(8.67)" width="0.316" height=".34" y="-.17" fill="url(#bO)"/>
+<circle cx="3.932" cy="-3.119" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.950 -3.502) rotate(126.81)" width="0.487" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.652 -8.827) rotate(115.54)" width="0.225" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(2.950 -3.502) rotate(-83.76)" width="0.452" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="2.950" cy="-3.502" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.067 -9.364) rotate(-125.03)" width="0.234" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="0.618" cy="-4.269" r=".17" fill="url(#H)"/>
+<circle cx="-2.193" cy="-9.544" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.667 -3.123) rotate(126.81)" width="0.487" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(2.998 -3.938) rotate(-83.76)" width="0.452" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="0.469" cy="-1.819" r=".17" fill="url(#O)"/>
+<rect transform="translate(0.561 -8.637) rotate(27.83)" width="0.559" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.561 -8.637) rotate(-175.24)" width="0.615" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="0.561" cy="-8.637" r=".17" fill="url(#C)"/>
+<rect transform="translate(-1.940 -9.183) rotate(-125.03)" width="0.234" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="2.383" cy="-2.744" r=".17" fill="url(#H)"/>
+<circle cx="3.046" cy="-4.373" r=".17" fill="url(#H)"/>
+<rect transform="translate(2.035 -8.025) rotate(11.36)" width="0.534" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(1.043 -8.382) rotate(27.83)" width="0.559" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.038 -8.686) rotate(-175.24)" width="0.615" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.289 -8.960) rotate(-161.06)" width="0.703" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.526 -8.127) rotate(11.36)" width="0.534" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-0.637 -8.736) rotate(-161.06)" width="0.703" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="2.544" cy="-7.923" r=".17" fill="url(#H)"/>
+<rect transform="translate(-1.940 -9.183) rotate(178.83)" width="0.501" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-1.940" cy="-9.183" r=".17" fill="url(#C)"/>
+<circle cx="1.526" cy="-8.127" r=".17" fill="url(#C)"/>
+<rect transform="translate(1.526 -8.127) rotate(157.23)" width="0.304" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.637" cy="-8.736" r=".17" fill="url(#C)"/>
+<rect transform="translate(-0.637 -8.736) rotate(57.58)" width="0.293" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.427 -9.173) rotate(178.83)" width="0.501" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-3.414 -9.338) rotate(-160.77)" width="0.543" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-2.914 -9.163) rotate(-160.77)" width="0.543" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-3.914" cy="-9.512" r=".17" fill="url(#H)"/>
+<rect transform="translate(1.258 -8.015) rotate(157.23)" width="0.304" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(-0.488 -8.501) rotate(57.58)" width="0.293" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-2.914" cy="-9.163" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.914 -9.163) rotate(55.83)" width="0.298" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.990 -7.903) rotate(-164.76)" width="0.702" height=".34" y="-.17" fill="url(#bN)"/>
+<rect transform="translate(0.326 -8.084) rotate(-164.76)" width="0.702" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(0.990 -7.903) rotate(36.99)" width="0.319" height=".34" y="-.17" fill="url(#bN)"/>
+<circle cx="0.990" cy="-7.903" r=".17" fill="url(#N)"/>
+<rect transform="translate(-0.338 -8.265) rotate(178.61)" width="0.496" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-0.338" cy="-8.265" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.755 -8.928) rotate(55.83)" width="0.298" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(1.234 -7.719) rotate(36.99)" width="0.319" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-0.820 -8.253) rotate(178.61)" width="0.496" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.948 -8.467) rotate(-160.74)" width="0.699" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-2.595 -8.693) rotate(178.99)" width="0.390" height=".34" y="-.17" fill="url(#bC)"/>
+<rect transform="translate(-1.301 -8.241) rotate(-160.74)" width="0.699" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="1.478" cy="-7.535" r=".17" fill="url(#H)"/>
+<circle cx="-2.595" cy="-8.693" r=".17" fill="url(#C)"/>
+<rect transform="translate(-1.301 -8.241) rotate(55.19)" width="0.236" height=".34" y="-.17" fill="url(#bC)"/>
+<circle cx="-1.301" cy="-8.241" r=".17" fill="url(#C)"/>
+<rect transform="translate(-2.971 -8.687) rotate(178.99)" width="0.390" height=".34" y="-.17" fill="url(#bH)"/>
+<rect transform="translate(-1.175 -8.059) rotate(55.19)" width="0.236" height=".34" y="-.17" fill="url(#bH)"/>
+<circle cx="-3.348" cy="-8.680" r=".17" fill="url(#H)"/>
+<circle cx="-1.048" cy="-7.877" r=".17" fill="url(#H)"/>
+</g>
+</g></svg>

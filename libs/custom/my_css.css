@@ -1662,6 +1662,76 @@ html[data-theme="dark"] .side-project-card-image .project-dark-image {
   50% { transform: translate(1%, -2.5%); }
 }
 
+.amd-ngl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.amd-ngl[data-renderer="ngl"] { visibility: visible; }
+.side-project-card-image.project-image-amd:has([data-renderer="ngl"]) img { visibility: hidden; }
+
+.side-project-card-image.project-image-amd img {
+  object-fit: contain;
+}
+
+.side-project-card-image.project-image-amd {
+  isolation: isolate;
+  background: #def5fa url("../../projects/amd/water.svg") center / 100% 100% no-repeat;
+}
+
+/* The bubbles sit above both the NGL canvas and its SVG fallback. */
+.amd-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.amd-bubbles span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: top center;
+  left: var(--x);
+  width: var(--size);
+  animation: amd-rise var(--period) linear var(--delay) infinite;
+}
+
+.amd-bubbles span::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 22%, white 3%, #fffe 7%, transparent 18%),
+    radial-gradient(circle at 70% 80%, #fff9 2%, transparent 15%),
+    radial-gradient(circle at 48% 45%, transparent 43%, #a0e9fa40 57%, #fff9 66%, #78bedb75 71%);
+  box-shadow: inset 0 1px 1px #fffd, inset 0 -1px 2px #58b7d787, 0 1px 2px #327c9f20;
+}
+
+.amd-bubbles span:nth-child(1) { --x: 8%;  --size: 6%;   --period: 12s; --delay: -4s; }
+.amd-bubbles span:nth-child(2) { --x: 15%; --size: 2.6%; --period: 14s; --delay: -6s; }
+.amd-bubbles span:nth-child(3) { --x: 23%; --size: 4%;   --period: 17s; --delay: -13s; }
+.amd-bubbles span:nth-child(4) { --x: 37%; --size: 2%;   --period: 19s; --delay: -2s; }
+.amd-bubbles span:nth-child(5) { --x: 63%; --size: 3%;   --period: 16s; --delay: -9s; }
+.amd-bubbles span:nth-child(6) { --x: 75%; --size: 5%;   --period: 13s; --delay: -3s; }
+.amd-bubbles span:nth-child(7) { --x: 85%; --size: 7%;   --period: 11s; --delay: -7s; }
+.amd-bubbles span:nth-child(8) { --x: 91%; --size: 3%;   --period: 15s; --delay: -11s; }
+
+@keyframes amd-rise {
+  0%   { transform: translate(0, 103%) scale(.75); opacity: 0; }
+  15%  { opacity: .82; }
+  30%  { transform: translate(40%, 69%) scale(.83); }
+  65%  { transform: translate(-35%, 29.5%) scale(.94); }
+  84%  { opacity: .72; }
+  100% { transform: translate(22%, -10%) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amd-bubbles span { animation-play-state: paused; }
+}
+
 .side-project-card-image.project-image-cognate img {
   object-position: 78% center;
 }
@@ -2706,7 +2776,7 @@ html[data-theme="dark"] .side-project-card:hover {
     0 0 24px rgba(4, 8, 20, 0.35);
 }
 
-html[data-theme="dark"] .side-project-card-image {
+html[data-theme="dark"] .side-project-card-image:not(.project-image-amd) {
   background: #1b2236;
 }
 
