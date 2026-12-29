@@ -183,7 +183,7 @@ $(document).ready(function() {
         var whole = Math.max(1, Math.floor((available - peekMin / 2) / (peekMin + gap)));
         var width = (available - whole * gap) / (whole + 0.5);
         // On small phones leave a narrower peek to keep titles readable.
-        width = Math.max(width, Math.min(205, innerW));
+        width = Math.max(width, Math.min(230, innerW));
         projectRail.style.setProperty('--rail-card-width', width + 'px');
       }
       projectRail.classList.toggle('is-overflowing', needsScroll);

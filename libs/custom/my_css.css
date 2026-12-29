@@ -1608,7 +1608,12 @@ html[data-theme="dark"] .photo-land {
     0 0 20px rgba(0, 0, 0, 0.05);
 }
 
-/* Image area — top 75% */
+.side-project-card > .side-project-card-image {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
 .side-project-card-image {
   position: relative;
   flex: 3;
@@ -1870,13 +1875,13 @@ html[data-theme="dark"] .cognate-agents span::after {
   letter-spacing: 0.1rem;
 }
 
-/* Footer area — bottom 25% */
+/* Caption below the full-width artwork. */
 .side-project-card-footer {
   flex: 1;
-  min-height: 54px;
+  min-height: 0;
   display: flex;
   align-items: center;
-  padding: 8px 14px;
+  padding: 0 10px;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 0 0 13px 13px;
   overflow: hidden;
@@ -1888,6 +1893,7 @@ html[data-theme="dark"] .cognate-agents span::after {
 }
 
 .side-project-card-title {
+  line-height: 1.2;
   font-weight: 700;
   font-size: var(--fs-body);
   white-space: nowrap;
@@ -2296,7 +2302,7 @@ body.has-overlay {
   }
 
   .side-project-card-footer {
-    padding: 6px 10px;
+    padding: 0 8px;
   }
 
   .side-project-github-link {
