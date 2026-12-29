@@ -1752,29 +1752,31 @@ html[data-theme="dark"] .side-project-card-image .project-dark-image {
   display: block;
   aspect-ratio: 1;
   border-radius: 50%;
+  /* Light from the upper left catches the rim and refracts at the base. */
   background:
-    radial-gradient(ellipse at 30% 22%, white 3%, #fffe 7%, transparent 18%),
-    radial-gradient(circle at 70% 80%, #fff9 2%, transparent 15%),
-    radial-gradient(circle at 48% 45%, transparent 43%, #a0e9fa40 57%, #fff9 66%, #78bedb75 71%);
-  box-shadow: inset 0 1px 1px #fffd, inset 0 -1px 2px #58b7d787, 0 1px 2px #327c9f20;
+    radial-gradient(ellipse 16% 10% at 33% 18%, white 25%, transparent 100%),
+    radial-gradient(ellipse 31% 14% at 56% 84%, #ffffffec, transparent 100%),
+    radial-gradient(circle closest-side at 50% 52%, transparent 62%, #407e9329 86%, transparent 100%),
+    linear-gradient(165deg, #22637c63, transparent 38%, #ffffff42 80%, #517e9333);
+  box-shadow: inset 0 .5px 1px #21577059, inset 0 -1px 1px #ffffffa6;
 }
 
-.amd-bubbles span:nth-child(1) { --x: 8%;  --size: 6%;   --period: 12s; --delay: -4s; }
-.amd-bubbles span:nth-child(2) { --x: 15%; --size: 2.6%; --period: 14s; --delay: -6s; }
-.amd-bubbles span:nth-child(3) { --x: 23%; --size: 4%;   --period: 17s; --delay: -13s; }
-.amd-bubbles span:nth-child(4) { --x: 37%; --size: 2%;   --period: 19s; --delay: -2s; }
-.amd-bubbles span:nth-child(5) { --x: 63%; --size: 3%;   --period: 16s; --delay: -9s; }
-.amd-bubbles span:nth-child(6) { --x: 75%; --size: 5%;   --period: 13s; --delay: -3s; }
-.amd-bubbles span:nth-child(7) { --x: 85%; --size: 7%;   --period: 11s; --delay: -7s; }
-.amd-bubbles span:nth-child(8) { --x: 91%; --size: 3%;   --period: 15s; --delay: -11s; }
+.amd-bubbles span:nth-child(1) { --x: 8%;  --size: 2.7%; --period: 9s;  --delay: -3s; }
+.amd-bubbles span:nth-child(2) { --x: 13%; --size: 1.1%; --period: 15s; --delay: -6s; }
+.amd-bubbles span:nth-child(3) { --x: 23%; --size: 1.8%; --period: 12s; --delay: -9s; }
+.amd-bubbles span:nth-child(4) { --x: 37%; --size: 1%;   --period: 17s; --delay: -2s; }
+.amd-bubbles span:nth-child(5) { --x: 63%; --size: 1.4%; --period: 14s; --delay: -8s; }
+.amd-bubbles span:nth-child(6) { --x: 75%; --size: 2.2%; --period: 10s; --delay: -3s; }
+.amd-bubbles span:nth-child(7) { --x: 85%; --size: 3%;   --period: 8s;  --delay: -5s; }
+.amd-bubbles span:nth-child(8) { --x: 89%; --size: 1.3%; --period: 13s; --delay: -9s; }
 
 @keyframes amd-rise {
-  0%   { transform: translate(0, 103%) scale(.75); opacity: 0; }
-  15%  { opacity: .82; }
-  30%  { transform: translate(40%, 69%) scale(.83); }
-  65%  { transform: translate(-35%, 29.5%) scale(.94); }
-  84%  { opacity: .72; }
-  100% { transform: translate(22%, -10%) scale(1); opacity: 0; }
+  0%   { transform: translate(0, 101%); opacity: 0; }
+  12%  { opacity: .72; }
+  32%  { transform: translate(36%, 67%); }
+  65%  { transform: translate(-18%, 32%); }
+  80%  { opacity: .58; }
+  100% { transform: translate(24%, -6%); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
