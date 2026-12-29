@@ -1637,6 +1637,9 @@ html[data-theme="dark"] .side-project-card-image .project-dark-image {
 
 
 .atlas-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   grid-template: 100% / 100%;
   display: grid;
   place-items: center;
@@ -1654,7 +1657,33 @@ html[data-theme="dark"] .side-project-card-image .project-dark-image {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Follow the diagonal brushwork, letting adjacent bands drift past each other. */
+  .atlas-scene::before,
+  .atlas-scene::after {
+    content: "";
+    position: absolute;
+    inset: -7%;
+    z-index: -1;
+    background: inherit;
+    animation: atlas-paint 13s ease-in-out infinite alternate;
+  }
+
+  .atlas-scene::after {
+    mask-image: linear-gradient(48deg,
+      transparent 4%, black 13%, transparent 19%,
+      black 26%, black 29%, transparent 37%,
+      black 45%, transparent 57%, black 68%,
+      transparent 74%, black 82%, transparent 94%);
+    animation-duration: 8s;
+    animation-direction: alternate-reverse;
+  }
+
   .atlas-earth { animation: atlas-float 8s ease-in-out infinite; }
+}
+
+@keyframes atlas-paint {
+  from { transform: translate(-3.5%, 4%); }
+  to { transform: translate(3.5%, -4%); }
 }
 
 @keyframes atlas-float {
