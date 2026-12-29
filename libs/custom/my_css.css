@@ -2019,12 +2019,10 @@ body.has-overlay {
    above it, where it used to be below when it sat under the title. */
 .side-project-modal-date {
   font-size: 1.1rem;
-  color: rgba(0, 0, 0, 0.4);
   margin: 10px 0 0 0 !important;
 }
 
 .side-project-modal-subtitle {
-  color: rgba(0, 0, 0, 0.55);
   margin-bottom: 10px !important;
 }
 
@@ -2034,7 +2032,7 @@ body.has-overlay {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: baseline;
-  color: rgba(0, 0, 0, 0.55);
+  color: inherit;
   text-decoration: none;
   font-size: 1.3rem;
   white-space: nowrap;
@@ -2062,9 +2060,8 @@ body.has-overlay {
   font-size: 1.3rem;
 }
 
-.side-project-modal-body > p:first-child {
+.side-project-modal-body > p:has(~ .project-hero) {
   font-size: 1.4rem;
-  color: rgba(0, 0, 0, 0.7);
   margin-bottom: 20px;
 }
 
@@ -2095,8 +2092,17 @@ body.has-overlay {
   margin-bottom: 6px;
 }
 
-.side-project-modal-body li b {
-  color: var(--accent-strong);
+.side-project-modal-body :is(p, li) > code {
+  font-family: inherit;
+}
+
+.side-project-modal-body :is(p, li) a:not(:hover, :focus-visible) {
+  color: inherit;
+}
+
+.side-project-modal-body p a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
 }
 
 .side-project-modal-body pre {
@@ -2865,21 +2871,8 @@ html[data-theme="dark"] .side-project-modal-header {
   border-bottom-color: rgba(196, 212, 248, 0.11);
 }
 
-html[data-theme="dark"] .side-project-modal-subtitle,
-html[data-theme="dark"] .side-project-modal-github-btn {
-  color: rgba(229, 233, 244, 0.62);
-}
-
-html[data-theme="dark"] .side-project-modal-date {
-  color: rgba(229, 233, 244, 0.46);
-}
-
 html[data-theme="dark"] .side-project-modal-close {
   color: rgba(229, 233, 244, 0.68);
-}
-
-html[data-theme="dark"] .side-project-modal-body > p:first-child {
-  color: rgba(229, 233, 244, 0.8);
 }
 
 html[data-theme="dark"] .side-project-modal-body h2 {
